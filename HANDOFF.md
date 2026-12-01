@@ -2,6 +2,19 @@
 
 Running log for [weirdnet-site](https://github.com/WeirdBrains/weirdnet-site) ([net.weirdbrains.com](https://net.weirdbrains.com)), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-01: weirdnet-agent 0.5.13 and weirdnet-backends 0.4.14
+
+What changed (`lib/content/crates.dart`, `lib/content/guides.dart`; the commit that adds this entry). `tool/check_crates.py --strict` found these two pages behind crates.io; the other 33 crates were current.
+
+- [weirdnet-agent](https://net.weirdbrains.com/crates/agent) shows 0.5.13 ([crates.io](https://crates.io/crates/weirdnet-agent/0.5.13), [docs.rs](https://docs.rs/weirdnet-agent/0.5.13), [release](https://github.com/WeirdBrains/weirdnet-agent/releases/tag/v0.5.13)): the tagline mentions catalogs that name models served by several machines together; new "Pooled models (0.5.13)" part (`CatalogModel::pooled`, `Pooled { served_by, members, backend, up }`, `with_pooled`, `is_pooled`) and "Cold speakers (0.5.12)" part (`Catalog::route_speak` leaves a named speaker with no profile yet to its node; `CatalogModel::speech_unknown`); the version notes cover 0.5.12 and 0.5.13. The agent guide gains "Pooled models (0.5.13)" and "Cold speakers (0.5.12)" sections.
+- [weirdnet-backends](https://net.weirdbrains.com/crates/backends) shows 0.4.14 ([crates.io](https://crates.io/crates/weirdnet-backends/0.4.14), [docs.rs](https://docs.rs/weirdnet-backends/0.4.14), [release](https://github.com/WeirdBrains/weirdnet-backends/releases/tag/v0.4.14)): the tagline mentions the keep-warm countdown and lost-group reports; new parts "Lost groups (0.4.14)" (`NodeService::group_lost`), "Keep-warm countdown (0.4.13)" (`ModelStatus::keep_warm_secs`, `unload_in_secs`) and "Video models take images, Qwen-VL image cost (0.4.12)" (`Capabilities::vision` for vLLM video models; `image_patch` and `image_tokens` from `preprocessor_config.json`); the native video part notes that such models take images since 0.4.12; the version notes cover 0.4.11 to 0.4.14. The backends guide gains sections for 0.4.12, 0.4.13 and 0.4.14.
+
+Checks run: `dart analyze` (clean), `python3 tool/check_crates.py --strict` (35 of 35, no stale versions), `jaspr build` with jaspr_cli 0.24.0-beta.1 as in CI (ok), `python3 tool/check_links.py` (40 pages, 0 errors, 0 warnings) and `--external` (185 external, 0 errors, 0 warnings on the rerun; docs.rs answered 429 for 28 links on the first run).
+
+Not tested: the examples were not rebuilt (no change to them).
+
+What's left and next: nothing for these releases.
+
 ## 2026-11-28: weirdnet-backends 0.4.11 placement-lease fencing
 
 What changed (`lib/content/crates.dart`, `lib/content/guides.dart`; branch `backends-0.4.11`, merged with `--no-ff` in the commit that adds this entry):

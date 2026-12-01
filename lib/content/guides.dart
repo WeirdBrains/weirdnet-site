@@ -966,6 +966,15 @@ can't read the clip, as for images.</p>
 <code>video_frame_rate()</code> gives frames per second). Each is absent when unknown, never defaulted. <code>video_frames(ms)</code>
 says how many frames the model reads from a clip, <code>check_video(ms, bytes)</code> names the first known limit a clip exceeds, and
 <code>tightest</code> and <code>or</code> merge them like the other limits.</p>
+<h3>Pooled models (0.5.13)</h3>
+<p>Some models are too big for any one machine and are served by several together, such as vLLM over Ray. A catalog lists such a
+model once, by the node that answers for it, with <code>CatalogModel::pooled</code>: a <code>Pooled</code> with <code>served_by</code>
+(the head, where requests for it go), <code>members</code> (every machine holding part of it, the head first; <code>Pooled::new</code>
+puts it first when it is missing and drops duplicates), <code>backend</code> (how it is split, such as <code>vllm-ray</code> or
+<code>llamacpp-rpc</code>; empty when not said, set with <code>with_backend</code>) and <code>up</code> (whether the members are running
+it now; the model may stay listed while they are stopped and start on the first request; <code>with_up</code>).
+<code>CatalogModel::with_pooled</code> sets it and <code>is_pooled</code> asks. It is absent, and left off the wire, for a model each node
+serves on its own, and catalogs from 0.5.12 and earlier read without it.</p>
 <h3>Speech out (0.5.11)</h3>
 <p>A model can speak: text in, audio out. Its catalog purpose is <code>speak</code> (<code>Purpose::Speak</code>, the same name as
 <a href="/crates/model">weirdnet-model</a>'s role) and its entry carries a <code>SpeechProfile</code> (<code>CatalogModel::speech</code>)
@@ -997,6 +1006,12 @@ implement <code>InferHost::open_speak</code>, which sees the whole request (so a
 <code>AudioStream::channel</code> and its <code>AudioSink</code> to stream. Speech goes through the same authorization as chat, so a
 guest of a shared pool needs the <code>infer</code> scope for it too. Askers before 0.5.8 get catalogs without <code>speak</code>
 entries, askers from 0.5.8 to 0.5.10 skip them, and a node before 0.5.11 closes the stream, which the pool counts as unsupported.</p>
+<h3>Cold speakers (0.5.12)</h3>
+<p>A speaking model that hasn't loaded yet may have no speech profile in the catalog: its engine reports its voices only when it
+loads. <code>CatalogModel::speech_unknown</code> says so (no profile published, or an empty one). When a request names such a speaker,
+<code>Catalog::route_speak</code> leaves it to the speaker's node, which loads the model and checks the request against what its
+engine reports, so a preset voice is no longer refused up front. A request that names no model still goes only to a speaker whose
+profile is known to cover it.</p>
 <h3>Sharing a pool with another identity (0.5.9)</h3>
 <p>Someone with a different Weirdnet identity, or your own identity in another app, can use your pool (for example
 <a href="https://github.com/WeirdBrains/ymir">Ymir</a>) without its root identity: the guest presents its own device certificate
@@ -1597,6 +1612,29 @@ its bytes are the same as <code>weirdnet_sync::FenceGuard::export</code>. <code>
 <code>Load</code>/<code>Unload</code>; it is off by default, so an operator's unfenced commands still run. Capability records carry
 <code>fencing</code> (and <code>fence_required</code> when on), so a caller sends fenced commands only to nodes that check them: unfenced
 commands are the same bytes as in 0.4.10, and nodes before 0.4.11 fail fenced ones instead of running them unfenced.</p>
+<h3>Video models take images, Qwen-VL image cost (0.4.12)</h3>
+<p>A vLLM model marked <code>video</code> reads video as frames, so it reads single images the same way: <code>Capabilities::vision</code>
+and catalog/1 <code>inputs.vision</code> are on for it. For a vLLM model served from a Hugging Face directory whose
+<code>preprocessor_config.json</code> names a Qwen-VL image processor (<code>image_processor_type</code> <code>Qwen2VLImageProcessor</code> or
+<code>Qwen2VLImageProcessorFast</code>: Qwen2-VL, Qwen2.5-VL and Qwen3-VL), the image cost comes from that file: <code>image_patch</code> is
+<code>patch_size × merge_size</code> and <code>image_tokens</code> is <code>max_pixels / image_patch²</code>, where <code>max_pixels</code>
+is vLLM's <code>--mm-processor-kwargs</code> value when set, else the file's <code>max_pixels</code> or the fast processor's
+<code>size.longest_edge</code> (a pixel count). It is measured at load and read from the directory before the first load
+(<code>Supervisor::set_limits_store</code>), so clients that size frames by the image cost can attach video. A video frame costs at most
+what an image of its size does; other processors stay unknown.</p>
+<h3>Keep-warm countdown (0.4.13)</h3>
+<p><code>ModelStatus::keep_warm_secs</code> is how long a model stays loaded after its last request finishes (its
+<code>ModelLaunch::idle_ttl</code>; absent when it stays loaded), and <code>ModelStatus::unload_in_secs</code> is, for a ready model with
+nothing in flight, the seconds left before the idle reaper (<code>Supervisor::reap_idle</code>) stops its engine; absent when the model is
+unloaded, loading, busy or kept loaded. A node can show from them how long an idle model stays warm. Both are left out of records when
+unset, and older readers ignore them.</p>
+<h3>Lost groups (0.4.14)</h3>
+<p>A model spread over several machines runs as a group (<code>GroupUp</code>/<code>GroupDown</code>, carried out by the application's
+<code>GroupWorkers</code>). When a member's own part stops by itself, say a Ray worker or <code>rpc-server</code> crashes, the
+application calls <code>NodeService::group_lost(group)</code> after cleaning up what was left: the group leaves the record's
+<code>groups</code> at once and subscribers get a fresh record, so the inference node that started the group sees the loss on its next
+record, not only when a whole node goes away, and takes the other members down. It returns <code>false</code> when this node was not in
+the group.</p>
 <h3>Placement hooks, origin and license (0.4.5)</h3>
 <p><code>ModelsService::on_placed</code> runs a callback (<code>OnPlaced</code>) after each upload, peer copy (including
 <code>ModelsClient::replicate</code> targets) or Hub pull is placed. It gets a <code>Placed</code>: the <code>StoredEntry</code> with
