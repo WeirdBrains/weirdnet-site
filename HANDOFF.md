@@ -11,6 +11,8 @@ What changed (`lib/content/crates.dart`, `lib/content/guides.dart`; the commit t
 
 Checks run: `dart analyze` (clean), `python3 tool/check_crates.py --strict` (35 of 35, no stale versions), `jaspr build` with jaspr_cli 0.24.0-beta.1 as in CI (ok), `python3 tool/check_links.py` (40 pages, 0 errors, 0 warnings) and `--external` (185 external, 0 errors, 0 warnings on the rerun; docs.rs answered 429 for 28 links on the first run).
 
+Deployed: content commit [`3e993a9`](https://github.com/WeirdBrains/weirdnet-site/commit/3e993a9), Pages run [46644474311](https://github.com/WeirdBrains/weirdnet-site/actions/runs/46644474311) green (build and deploy); the live [agent](https://net.weirdbrains.com/crates/agent) and [backends](https://net.weirdbrains.com/crates/backends) pages show 0.5.13 and 0.4.14 with the new sections.
+
 Not tested: the examples were not rebuilt (no change to them).
 
 What's left and next: nothing for these releases.
