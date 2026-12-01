@@ -2,6 +2,18 @@
 
 Running log for [weirdnet-site](https://github.com/WeirdBrains/weirdnet-site) ([net.weirdbrains.com](https://net.weirdbrains.com)), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-01: weirdnet-sync 0.8.6 lease term fix
+
+What changed (`lib/content/crates.dart`; the commit that adds this entry):
+
+- [weirdnet-sync](https://net.weirdbrains.com/crates/sync) shows 0.8.6 ([crates.io](https://crates.io/crates/weirdnet-sync/0.8.6), [docs.rs](https://docs.rs/weirdnet-sync/0.8.6), tag [v0.8.6](https://github.com/WeirdBrains/weirdnet-sync/releases/tag/v0.8.6)): the version notes say a candidate that got only some voters' grants asks for the same term again, so a standby retrying while a holder lives no longer raises the lease term by one per try; voter rules and the wire are unchanged. No API change, so the guide is unchanged.
+
+Checks run: `dart analyze` (clean), `python3 tool/check_crates.py --strict` (35 of 35), `jaspr build` with jaspr_cli 0.24.0-beta.1 as in CI (ok), `python3 tool/check_links.py` (40 pages, 0 errors, 0 warnings) and `--external` (186 external, 0 errors, 0 warnings).
+
+Not tested: the examples were not rebuilt (the sync example's `"0.8.2"` requirement already takes 0.8.6).
+
+What's left and next: confirm the deploy.
+
 ## 2026-12-01: weirdnet-exchange 0.2.0 4-hour candles
 
 What changed (`lib/content/crates.dart`, `lib/content/guides.dart`; the commit that adds this entry):
