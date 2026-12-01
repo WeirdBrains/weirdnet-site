@@ -2,6 +2,19 @@
 
 Running log for [weirdnet-site](https://github.com/WeirdBrains/weirdnet-site) ([net.weirdbrains.com](https://net.weirdbrains.com)), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-01: weirdnet-exchange 0.2.0 4-hour candles
+
+What changed (`lib/content/crates.dart`, `lib/content/guides.dart`; the commit that adds this entry):
+
+- [weirdnet-exchange](https://net.weirdbrains.com/crates/exchange) shows 0.2.0 ([crates.io](https://crates.io/crates/weirdnet-exchange/0.2.0), [docs.rs](https://docs.rs/weirdnet-exchange/0.2.0), tag [v0.2.0](https://github.com/WeirdBrains/weirdnet-exchange/releases/tag/v0.2.0)): a new part listing the candle widths with `Granularity::FourHours`; the version notes describe the breaking points (`Granularity` is `#[non_exhaustive]`, `Granularity::ALL` is a `&'static [Granularity]` slice, the implicit discriminants of `SixHours` and `OneDay` move up by one; serialized names unchanged).
+- The exchange guide lists the candle widths and gains an "Upgrading from 0.1" item.
+
+Checks run: `dart analyze` (clean), `python3 tool/check_crates.py --strict` (35 of 35), `jaspr build` with jaspr_cli 0.24.0-beta.1 as in CI (ok), `python3 tool/check_links.py` (40 pages, 0 errors, 0 warnings) and `--external` (186 external, 0 errors, 0 warnings).
+
+Not tested: the examples were not rebuilt (no change to them).
+
+What's left and next: nothing for this release.
+
 ## 2026-12-01: weirdnet-agent 0.5.13 and weirdnet-backends 0.4.14
 
 What changed (`lib/content/crates.dart`, `lib/content/guides.dart`; the commit that adds this entry). `tool/check_crates.py --strict` found these two pages behind crates.io; the other 33 crates were current.

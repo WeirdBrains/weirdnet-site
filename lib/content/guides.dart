@@ -706,7 +706,9 @@ ignores replayed fills.</li>
 <li><b>Accounts</b>: <code>Fill</code>, <code>Balance</code>, <code>FeeTier</code>, <code>Position</code> and
 <code>PositionBook</code> (weighted-average entry, realized and unrealized PnL, flips), <code>MarginSummary</code>.</li>
 <li><b>Market data</b>: trades, tickers, book snapshots and deltas, an <code>OrderBook</code> that reports sequence gaps,
-<code>Candle</code> and <code>CandleBuilder</code>.</li>
+<code>Candle</code> and <code>CandleBuilder</code>. Candle widths are the <code>Granularity</code> values
+<code>OneMinute</code>, <code>FiveMinutes</code>, <code>FifteenMinutes</code>, <code>OneHour</code>, <code>FourHours</code>
+(0.2.0), <code>SixHours</code> and <code>OneDay</code>; <code>Granularity::ALL</code> lists them narrowest first.</li>
 <li><b>Adapters</b>: <code>MarketData</code> and <code>Trading</code> (balances, fees, preview, idempotent placement,
 cancel, queries, positions, user streams) with <code>Capabilities</code>; <code>Exchange</code> is both. Errors say whether
 a retry is safe.</li>
@@ -717,6 +719,11 @@ their source's environment, so a live adapter can't be built from test credentia
 <li><b>Paper</b>: matches market, limit, post-only, IOC, FOK, GTC and GTD orders against the books and trades you give it,
 holds funds, charges fees and tracks positions. Resting orders fill optimistically (no queue position) and margin is not
 modelled.</li>
+<li><b>Upgrading from 0.1</b>: 0.2.0 adds <code>Granularity::FourHours</code> and makes <code>Granularity</code>
+<code>#[non_exhaustive]</code>, so later widths can arrive without another break. Depend on
+<code>weirdnet-exchange = "0.2"</code>, add a <code>_ =&gt;</code> arm to any <code>match</code> on
+<code>Granularity</code>, and iterate <code>Granularity::ALL</code>, now a <code>&amp;'static [Granularity]</code> slice,
+with <code>for &amp;g in Granularity::ALL</code>. Serialized names are unchanged.</li>
 </ul>
 ''',
     features: [

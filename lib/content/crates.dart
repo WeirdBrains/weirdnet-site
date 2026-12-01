@@ -269,7 +269,7 @@ const crates = <Crate>[
   ),
   Crate(
     slug: 'exchange',
-    version: '0.1.0',
+    version: '0.2.0',
     tagline: 'Exchange-neutral trading types and traits: instruments, exact decimal prices and sizes, orders with a state machine, fills, positions, market data, adapter traits and an in-memory paper exchange.',
     about: [
       'Exchange-neutral trading types and traits for <a href="https://weirdbrains.com">Weird Brains</a> apps on Weirdnet. Adapters for real venues live in their own crates and implement the traits here; apps talk to the traits and can swap in the in-memory <code>Paper</code> exchange for tests and dry runs. The crate has no exchange adapters and makes no network calls.',
@@ -279,10 +279,11 @@ const crates = <Crate>[
       'Instruments (<code>Market</code>, <code>Product</code>) and orders with an <code>Order</code> state machine that refuses impossible transitions and overfills.',
       'Fills, balances, fee tiers, positions and a <code>PositionBook</code> with realized and unrealized PnL.',
       'Market data: trades, tickers, an <code>OrderBook</code> that reports sequence gaps, candles.',
+      'Candle widths (<code>Granularity</code>): 1 minute, 5 minutes, 15 minutes, 1 hour, 4 hours (<code>FourHours</code>, new in 0.2.0), 6 hours and 1 day. <code>Granularity::ALL</code> lists them narrowest first, and the <code>Paper</code> exchange builds candles at every width.',
       '<code>MarketData</code> and <code>Trading</code> adapter traits, cost models, a shared rate limiter, environment-checked credentials and the <code>Paper</code> exchange.',
     ],
     dependsOn: ['vault', 'service'],
-    notes: 'Version 0.1.0 is on <a href="https://crates.io/crates/weirdnet-exchange/0.1.0">crates.io</a> (<a href="https://docs.rs/weirdnet-exchange/0.1.0">docs.rs</a>, <a href="https://github.com/WeirdBrains/weirdnet-exchange">repository</a>). weirdnet-vault and weirdnet-service are optional features.',
+    notes: 'Version 0.2.0 is on <a href="https://crates.io/crates/weirdnet-exchange/0.2.0">crates.io</a> (<a href="https://docs.rs/weirdnet-exchange/0.2.0">docs.rs</a>, <a href="https://github.com/WeirdBrains/weirdnet-exchange">repository</a>, tag <a href="https://github.com/WeirdBrains/weirdnet-exchange/releases/tag/v0.2.0">v0.2.0</a>). weirdnet-vault and weirdnet-service are optional features. 0.2.0 adds 4-hour candles (<code>Granularity::FourHours</code>, serialized as <code>"four_hours"</code>) and breaks 0.1 in three small ways: <code>Granularity</code> is <code>#[non_exhaustive]</code>, so a <code>match</code> on it needs a <code>_ =&gt;</code> arm; <code>Granularity::ALL</code> is a <code>&amp;\'static [Granularity]</code> slice instead of a six-element array; and the implicit discriminants of <code>SixHours</code> and <code>OneDay</code> move up by one. Serialized names of the existing widths are unchanged.',
   ),
   Crate(
     slug: 'mcp',
