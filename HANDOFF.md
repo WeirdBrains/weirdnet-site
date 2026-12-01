@@ -12,7 +12,9 @@ Checks run: `dart analyze` (clean), `python3 tool/check_crates.py --strict` (35 
 
 Not tested: the examples were not rebuilt (the sync example's `"0.8.2"` requirement already takes 0.8.6).
 
-What's left and next: confirm the deploy.
+Deployed: content commit [`7c87de8`](https://github.com/WeirdBrains/weirdnet-site/commit/7c87de8), Pages run [46703026156](https://github.com/WeirdBrains/weirdnet-site/actions/runs/46703026156) green; the live [sync page](https://net.weirdbrains.com/crates/sync) shows 0.8.6.
+
+What's left and next: nothing for this release.
 
 ## 2026-12-01: weirdnet-exchange 0.2.0 4-hour candles
 
