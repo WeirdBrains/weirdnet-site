@@ -11,6 +11,8 @@ What changed (`lib/content/crates.dart`, `lib/content/guides.dart`; the commit t
 
 Checks run: `dart analyze` (clean), `python3 tool/check_crates.py --strict` (35 of 35), `jaspr build` with jaspr_cli 0.24.0-beta.1 as in CI (ok), `python3 tool/check_links.py` (40 pages, 0 errors, 0 warnings) and `--external` (186 external, 0 errors, 0 warnings).
 
+Deployed: content commit [`56d9729`](https://github.com/WeirdBrains/weirdnet-site/commit/56d9729), Pages run [46657581023](https://github.com/WeirdBrains/weirdnet-site/actions/runs/46657581023) green; the live [exchange page](https://net.weirdbrains.com/crates/exchange) shows 0.2.0 with `FourHours` and the upgrade notes.
+
 Not tested: the examples were not rebuilt (no change to them).
 
 What's left and next: nothing for this release.
