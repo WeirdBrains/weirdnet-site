@@ -13,7 +13,9 @@ Checks run: `dart analyze` (clean), `python3 tool/check_crates.py --strict` (35 
 
 Not tested: the examples were not rebuilt (the model example's `"0.5"` requirement already takes 0.5.6).
 
-What's left and next: the deploy line below once the Pages run is green.
+Deployed: content commit [`efe8a99`](https://github.com/WeirdBrains/weirdnet-site/commit/efe8a99), Pages run [46873287136](https://github.com/WeirdBrains/weirdnet-site/actions/runs/46873287136) green; the live [model page](https://net.weirdbrains.com/crates/model) shows 0.5.6 with the new parts.
+
+What's left and next: nothing for this release.
 
 ## 2026-12-01: weirdnet-sync 0.8.6 lease term fix
 
