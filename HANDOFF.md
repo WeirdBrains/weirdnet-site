@@ -13,6 +13,10 @@ Checks run: `dart analyze` (clean), `python3 tool/check_crates.py --strict` (35 
 
 Not tested: no example uses the new entries, so none was rebuilt.
 
+Deployed: content commit [`e3d493a`](https://github.com/WeirdBrains/weirdnet-site/commit/e3d493a), Pages run [46882095883](https://github.com/WeirdBrains/weirdnet-site/actions/runs/46882095883) green (build and deploy); the live [model page](https://net.weirdbrains.com/crates/model) shows 0.5.7 with the new part.
+
+What's left and next: nothing for this release.
+
 ## 2026-12-02: weirdnet-backends 0.4.15 transcribe fallback and per-model environment
 
 What changed (`lib/content/crates.dart`, `lib/content/guides.dart`; the commit that adds this entry):
