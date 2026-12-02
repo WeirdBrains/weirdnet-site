@@ -2,6 +2,17 @@
 
 Running log for [weirdnet-site](https://github.com/WeirdBrains/weirdnet-site) ([net.weirdbrains.com](https://net.weirdbrains.com)), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-02: weirdnet-backends 0.4.15 transcribe fallback and per-model environment
+
+What changed (`lib/content/crates.dart`, `lib/content/guides.dart`; the commit that adds this entry):
+
+- [weirdnet-backends](https://net.weirdbrains.com/crates/backends) shows 0.4.15 ([crates.io](https://crates.io/crates/weirdnet-backends/0.4.15), [docs.rs](https://docs.rs/weirdnet-backends/0.4.15), tag [v0.4.15](https://github.com/WeirdBrains/weirdnet-backends/releases/tag/v0.4.15)): the tagline and two new parts (per-model environment; the transcription fallback), and the version notes (additive: `ModelLaunch::with_env`, `with_envs`, `env`, `check_env`, and the plain-`json` retry). The `weirdnet-model` requirement stays 0.5.5, and the [model page](https://net.weirdbrains.com/crates/model) stays on 0.5.6.
+- The backends guide's transcription section describes the retry and gains a "Per-model environment (0.4.15)" section with a `with_env` example.
+
+Checks run: `dart analyze` (clean), `python3 tool/check_crates.py --strict` (35 of 35), `jaspr build --sitemap-domain https://net.weirdbrains.com` with jaspr_cli 0.24.0-beta.1 as in CI (ok), `python3 tool/check_links.py` (40 pages, 0 errors, 0 warnings) and `--external` (190 external, 0 errors, 0 warnings; the first two runs hit GitHub 503s on `blob/main` pages, which cleared on their own).
+
+Not tested: the examples were not rebuilt (the backends example's requirement already takes 0.4.15).
+
 ## 2026-12-02: weirdnet-model 0.5.6 catalog entries
 
 What changed (`lib/content/crates.dart`, `lib/content/guides.dart`; the commit that adds this entry):

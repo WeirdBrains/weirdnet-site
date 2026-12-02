@@ -1606,7 +1606,24 @@ on the node (otherwise <code>Unsupported</code>, so a pool tries elsewhere); wit
 on demand the first one. <code>Supervisor::transcribe</code> sends llama.cpp a greedy chat request with the clip as a base64
 <code>input_audio</code> part (llama-server takes WAV and MP3) and an instruction to answer with the transcript only, naming the language
 and the prompt when given; the duration comes from a WAV header, and there are no segments. vLLM gets
-<code>/v1/audio/transcriptions</code>, with timed segments when timestamps are asked for.</p>
+<code>/v1/audio/transcriptions</code>, with timed segments when timestamps are asked for. A vLLM server that refuses
+<code>verbose_json</code> (Qwen3-ASR) with an HTTP 400 naming it gets one more request with <code>response_format=json</code>
+(0.4.15): the transcript is the text alone, with the duration from a WAV clip's header and the language that was asked for, and no
+segments. Any other 400 comes back as it is, and a request that did not ask for timestamps never retries.</p>
+<h3>Per-model environment (0.4.15)</h3>
+<p><code>ModelLaunch::with_env(name, value)</code> sets an environment variable on that model's engine process only, and
+<code>with_envs</code> takes several; <code>ModelLaunch::env</code> (a <code>LaunchEnv</code>) reads them back. They are set when the
+engine starts, for llama.cpp, vLLM, vLLM-Omni and MLX-LM, and reach no other launch and not the node itself. The node's own variables
+are set after them, and <code>ModelLaunch::check_env</code> (which <code>Supervisor::add_model</code> and loading run) refuses
+<code>LLAMA_API_KEY</code> and <code>VLLM_API_KEY</code>, an empty name, and a name with <code>=</code> or a NUL byte. Values can be
+secrets, so <code>Debug</code> shows the names only. A launch with none serializes as before.</p>
+<pre><code>use weirdnet_backends::{EngineKind, ModelLaunch};
+
+// One transcriber without vLLM's Rust frontend; every other model on the node keeps it.
+let asr = ModelLaunch::new("qwen3-asr-1.7b", EngineKind::Vllm, "Qwen/Qwen3-ASR-1.7B")
+    .with_transcribe(true)
+    .with_env("VLLM_USE_RUST_FRONTEND", "0");
+asr.check_env()?;</code></pre>
 <h3>Native video (0.4.10)</h3>
 <p>vLLM can read whole clips with models such as Qwen2.5-VL and Qwen3-VL, but the engine doesn't say so, so the operator does:
 <code>ModelLaunch::with_video(true)</code> on a vLLM model (a wrapped mistral.rs server is declared as vLLM). <code>Capabilities::video</code>
