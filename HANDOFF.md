@@ -11,7 +11,11 @@ What changed (`lib/content/crates.dart`, `lib/content/guides.dart`; the commit t
 
 Checks run: `dart analyze` (clean), `python3 tool/check_crates.py --strict` (35 of 35), `jaspr build --sitemap-domain https://net.weirdbrains.com` with jaspr_cli 0.24.0-beta.1 as in CI (ok), `python3 tool/check_links.py` (40 pages, 0 errors, 0 warnings) and `--external` (190 external, 0 errors, 0 warnings; the first two runs hit GitHub 503s on `blob/main` pages, which cleared on their own).
 
-Not tested: the examples were not rebuilt (the backends example's requirement already takes 0.4.15).
+Not tested: no example uses this API, so none was rebuilt.
+
+Deployed: content commit [`dd1ff93`](https://github.com/WeirdBrains/weirdnet-site/commit/dd1ff93), Pages run [46879031995](https://github.com/WeirdBrains/weirdnet-site/actions/runs/46879031995) green (build and deploy); the live [backends page](https://net.weirdbrains.com/crates/backends) shows 0.4.15 with the new parts.
+
+What's left and next: nothing for this release.
 
 ## 2026-12-02: weirdnet-model 0.5.6 catalog entries
 
