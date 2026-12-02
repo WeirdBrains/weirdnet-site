@@ -1329,7 +1329,7 @@ compute capability, driver), AMD through sysfs, and Apple silicon. Devices that 
 marked unified. It never fails; a missing tool means fewer devices.</p>
 <p><code>hw::budget(&amp;hw, memory_budget, reserve)</code> is the memory models may use: 85% of VRAM, or 85% of unified memory after an
 OS reserve (an eighth of RAM, at least 4 GiB). Both can be overridden. <code>hw::catalog()</code> is a tiered list from SmolLM2 135M
-through Gemma 4 E2B and E4B, Qwen3 8B, 14B, 30B-A3B and 32B and gpt-oss 20B, plus Qwen3 Embedding 0.6B, (since 0.5.4) Voxtral Mini 3B for speech to text and (since 0.5.5) eight text-to-speech models. Each entry has a pinned
+through Gemma 4 E2B and E4B, Qwen3 8B, 14B, 30B-A3B and 32B and gpt-oss 20B, plus Qwen3 Embedding 0.6B, (since 0.5.4) Voxtral Mini 3B for speech to text, (since 0.5.5) eight text-to-speech models and (since 0.5.6) Caveling 2 Mini and three speech-to-text checkpoints for vLLM. Each entry has a pinned
 <code>ModelSpec</code> (so it downloads through the consent gate) and a footprint: the file, the KV cache for its context and slots,
 and 10% headroom. <code>hw::plan(&amp;hw, budget)</code> picks the largest chat model that fits, a Gemma 4 stand-in and the embedding
 model. CPU-only machines only get models with at most 4B active parameters, so answers stay usable.</p>
@@ -1367,6 +1367,41 @@ the projector's generator type, its reference encoder, the voices stored in it a
 <code>limits::measure</code> keeps the result in <code>LimitsRecord::speech</code>, so <a href="/crates/backends">weirdnet-backends</a> can merge
 it with what the engine reports at load (<code>SpeechProfile::or</code>) and publish it through <a href="/crates/agent">weirdnet-agent</a>'s
 <code>SpeechProfile</code> (<code>to_agent</code>, the same wire form).</p>
+<h3>vLLM transcribers, sharded checkpoints and engine arguments (0.5.6)</h3>
+<p>Three more <code>transcribe</code> entries are Hugging Face checkpoints for vLLM with <code>vllm[audio]</code>, not GGUFs:
+<code>qwen3-asr-1.7b</code> (<a href="https://huggingface.co/Qwen/Qwen3-ASR-1.7B">Qwen3-ASR 1.7B</a>, Apache-2.0, two safetensors shards),
+<code>whisper-large-v3-turbo</code> (<a href="https://huggingface.co/openai/whisper-large-v3-turbo">Whisper large-v3-turbo</a>, MIT, 30 second
+windows, <code>limits::WHISPER_CHUNK_SECONDS</code>) and <code>cohere-transcribe-03-2026</code>
+(<a href="https://huggingface.co/CohereLabs/cohere-transcribe-03-2026">Cohere Transcribe 03-2026</a>, Apache-2.0, gated). <code>spec.repo</code> is
+the repo vLLM serves and <code>CatalogEntry::revision()</code> the Hub commit the sizes and SHA-256 were read at, for vLLM's
+<code>--revision</code>. <code>hw::transcriber</code> keeps to the GGUF entries llama.cpp runs; <code>hw::by_purpose(Purpose::Transcribe)</code>
+lists all four.</p>
+<p>An entry's <code>spec</code> is one file with one hash. A checkpoint in several files keeps its first shard in <code>spec</code> and lists every
+shard, each with its own size and SHA-256, in <code>CatalogEntry::files()</code>. The shards share the entry's id, so one
+<code>Consent</code> covers them and <code>download_parts</code> fetches them together and checks each hash; an entry with one file lists just
+<code>spec</code>, and <code>footprint</code> counts every shard.</p>
+<pre><code>let asr = hw::find(hw::QWEN3_ASR_1_7B).unwrap();
+for shard in asr.files() {
+    println!("{} {} bytes sha256 {}", shard.file, shard.size, shard.sha256.as_deref().unwrap());
+}
+let consent = Consent::given(&amp;asr.spec);
+download_parts(&amp;store, &amp;asr.files(), &amp;consent, &amp;mut |_| true)?;</code></pre>
+<p><code>CatalogEntry::engine_args()</code> is what an entry needs on its engine's command line besides the arguments an app sets for every model:
+vLLM arguments for a checkpoint, <code>llama-server</code> arguments for a GGUF entry. An app appends them to the launch's extra arguments,
+after the operator's own. Cohere Transcribe's repo ships its modeling code, so vLLM needs <code>--trust-remote-code</code>. A gated repo
+(<code>CatalogEntry::gated()</code>, <code>hw::gated(&amp;spec)</code>) needs its terms accepted on the Hub and a token on the downloading node
+(<code>HF_TOKEN</code>); <code>download</code> says so before sending a request when the store has none.</p>
+<pre><code>let cohere = hw::find(hw::COHERE_TRANSCRIBE_03_2026).unwrap();
+let mut extra_args: Vec&lt;String&gt; = Vec::new(); // the operator's own
+extra_args.extend(cohere.engine_args().iter().map(|a| a.to_string())); // ["--trust-remote-code"]</code></pre>
+<h3>Caveling 2 Mini (0.5.6)</h3>
+<p><code>caveling-2-mini</code> is <a href="https://huggingface.co/caveman-so/caveling-2-mini-GGUF">Caveling 2 Mini</a>, caveman-so's Apache-2.0
+fine-tune of Inkling 2 Mini (26B mixture of experts, 3.4B active, text and vision) that spends about 43% fewer reasoning tokens. The entry
+pins the Q4_K_M GGUF and the Q8_0 vision projector (<code>CatalogEntry::projector</code>); the repo also holds an NVFP4 file, a draft model for
+speculative decoding and an importance matrix, which are not the chat model, so <code>hf::parse_files</code> leaves the drafter
+(<code>dspark-</code>) and the matrix (<code>imatrix</code>) out. It runs at a context of 346112 tokens (<code>launch_context()</code>, the figure its
+<code>footprint</code> is sized at) with <code>launch_gpu_layers()</code> of 99 and <code>engine_args()</code> of <code>-fa on --jinja</code>.
+<code>hw::plan</code> still prefers the larger Qwen3 models that fit.</p>
 <h3>Model limits (0.5.4)</h3>
 <p>A client fitting images, audio or a video's frames to a model needs that model's limits, and none are defaulted: what isn't
 known stays absent. <code>ModelLimits</code> holds the context the model runs with on the node (per slot, not the trained context),

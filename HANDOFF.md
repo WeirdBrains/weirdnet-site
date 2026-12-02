@@ -2,6 +2,19 @@
 
 Running log for [weirdnet-site](https://github.com/WeirdBrains/weirdnet-site) ([net.weirdbrains.com](https://net.weirdbrains.com)), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-02: weirdnet-model 0.5.6 catalog entries
+
+What changed (`lib/content/crates.dart`, `lib/content/guides.dart`; the commit that adds this entry):
+
+- [weirdnet-model](https://net.weirdbrains.com/crates/model) shows 0.5.6 ([crates.io](https://crates.io/crates/weirdnet-model/0.5.6), [docs.rs](https://docs.rs/weirdnet-model/0.5.6), tag [v0.5.6](https://github.com/WeirdBrains/weirdnet-model/releases/tag/v0.5.6)): the tagline mentions sharded checkpoints and per-entry engine arguments; two new parts (the vLLM transcribers and Caveling 2 Mini; sharded entries and engine arguments); the version notes list the additive API (`CatalogEntry::files`, `is_sharded`, `weights_bytes`, `engine_args`, `launch_context`, `launch_gpu_layers`, `revision`, `gated`, `hw::gated`) and the behaviour changes (gated downloads need a token, `hw::transcriber` keeps to GGUF entries, drafters and importance matrices are not models).
+- The model guide's catalog paragraph lists the new entries, and it gains "vLLM transcribers, sharded checkpoints and engine arguments (0.5.6)" and "Caveling 2 Mini (0.5.6)" sections with the `files()` and `engine_args()` usage.
+
+Checks run: `dart analyze` (clean), `python3 tool/check_crates.py --strict` (35 of 35), `jaspr build --sitemap-domain https://net.weirdbrains.com` with jaspr_cli 0.24.0-beta.1 as in CI (ok), `python3 tool/check_links.py` (40 pages, 0 errors, 0 warnings) and `--external` (190 external, 0 errors, 0 warnings; the first three runs hit GitHub 503s on `blob/main` pages, which cleared on their own).
+
+Not tested: the examples were not rebuilt (the model example's `"0.5"` requirement already takes 0.5.6).
+
+What's left and next: the deploy line below once the Pages run is green.
+
 ## 2026-12-01: weirdnet-sync 0.8.6 lease term fix
 
 What changed (`lib/content/crates.dart`; the commit that adds this entry):
