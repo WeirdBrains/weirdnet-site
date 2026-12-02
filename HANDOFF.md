@@ -2,6 +2,17 @@
 
 Running log for [weirdnet-site](https://github.com/WeirdBrains/weirdnet-site) ([net.weirdbrains.com](https://net.weirdbrains.com)), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-02: weirdnet-model 0.5.7 catalog entries (Inkling 2 Mini, Qwen3-VL 8B, Qwen3.8 27B NVFP4)
+
+What changed (`lib/content/crates.dart`, `lib/content/guides.dart`; the commit that adds this entry):
+
+- [weirdnet-model](https://net.weirdbrains.com/crates/model) shows 0.5.7 ([crates.io](https://crates.io/crates/weirdnet-model/0.5.7), [docs.rs](https://docs.rs/weirdnet-model/0.5.7), tag [v0.5.7](https://github.com/WeirdBrains/weirdnet-model/releases/tag/v0.5.7)): the tagline, a new part ("Inkling 2 Mini and vLLM chat checkpoints (0.5.7)") and the version notes (additive: `inkling-2-mini`, `qwen3-vl-8b`, `qwen3.8-27b-nvfp4` and their constants; `hw::plan` proposes GGUF models only; the Caveling KV figure is eight layer caches, not four).
+- The model guide's catalog paragraph names the new entries, and the guide gains an "Inkling 2 Mini and vLLM chat checkpoints (0.5.7)" section.
+
+Checks run: `dart analyze` (clean), `python3 tool/check_crates.py --strict` (35 of 35), `jaspr build --sitemap-domain https://net.weirdbrains.com` (ok), `python3 tool/check_links.py` (40 pages, 0 errors, 0 warnings) and `--external` (196 external, 0 errors, 0 warnings).
+
+Not tested: no example uses the new entries, so none was rebuilt.
+
 ## 2026-12-02: weirdnet-backends 0.4.15 transcribe fallback and per-model environment
 
 What changed (`lib/content/crates.dart`, `lib/content/guides.dart`; the commit that adds this entry):

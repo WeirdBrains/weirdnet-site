@@ -1329,7 +1329,7 @@ compute capability, driver), AMD through sysfs, and Apple silicon. Devices that 
 marked unified. It never fails; a missing tool means fewer devices.</p>
 <p><code>hw::budget(&amp;hw, memory_budget, reserve)</code> is the memory models may use: 85% of VRAM, or 85% of unified memory after an
 OS reserve (an eighth of RAM, at least 4 GiB). Both can be overridden. <code>hw::catalog()</code> is a tiered list from SmolLM2 135M
-through Gemma 4 E2B and E4B, Qwen3 8B, 14B, 30B-A3B and 32B and gpt-oss 20B, plus Qwen3 Embedding 0.6B, (since 0.5.4) Voxtral Mini 3B for speech to text, (since 0.5.5) eight text-to-speech models and (since 0.5.6) Caveling 2 Mini and three speech-to-text checkpoints for vLLM. Each entry has a pinned
+through Gemma 4 E2B and E4B, Qwen3 8B, 14B, 30B-A3B and 32B and gpt-oss 20B, plus Qwen3 Embedding 0.6B, (since 0.5.4) Voxtral Mini 3B for speech to text, (since 0.5.5) eight text-to-speech models and (since 0.5.6) Caveling 2 Mini and three speech-to-text checkpoints for vLLM and (since 0.5.7) Inkling 2 Mini, Qwen3-VL 8B and Qwen3.8 27B NVFP4. Each entry has a pinned
 <code>ModelSpec</code> (so it downloads through the consent gate) and a footprint: the file, the KV cache for its context and slots,
 and 10% headroom. <code>hw::plan(&amp;hw, budget)</code> picks the largest chat model that fits, a Gemma 4 stand-in and the embedding
 model. CPU-only machines only get models with at most 4B active parameters, so answers stay usable.</p>
@@ -1402,6 +1402,19 @@ speculative decoding and an importance matrix, which are not the chat model, so 
 (<code>dspark-</code>) and the matrix (<code>imatrix</code>) out. It runs at a context of 346112 tokens (<code>launch_context()</code>, the figure its
 <code>footprint</code> is sized at) with <code>launch_gpu_layers()</code> of 99 and <code>engine_args()</code> of <code>-fa on --jinja</code>.
 <code>hw::plan</code> still prefers the larger Qwen3 models that fit.</p>
+<h3>Inkling 2 Mini and vLLM chat checkpoints (0.5.7)</h3>
+<p><code>inkling-2-mini</code> is the model Caveling 2 Mini is fine-tuned from:
+<a href="https://huggingface.co/thinkingmachines/Inkling-2-Mini">Inkling 2 Mini</a> from Thinking Machines (Apache-2.0), as
+<a href="https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF">ggml-org’s GGUF</a>. It has the same shape and the same launch values (346112 tokens,
+99 layers, <code>-fa on --jinja</code>) and pins the IQ4_NL file (17.6 GB; the repo also holds BF16, Q8_0 and NVFP4 files and an importance matrix)
+and the Q8_0 vision projector. Both entries size the KV cache at eight full-context layer caches per token (four attention layers, two of them in
+the looped core, which keeps a cache for each of its three passes), so Caveling’s <code>footprint</code> is larger than in 0.5.6.</p>
+<p><code>qwen3-vl-8b</code> (four shards) is <a href="https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct">Qwen3-VL 8B Instruct</a> (Apache-2.0; text,
+images and video) and <code>qwen3.8-27b-nvfp4</code> (three shards) is
+<a href="https://huggingface.co/RadixArk/Qwen3.8-27B-NVFP4">RadixArk’s NVFP4 quantization of Qwen3.8 27B</a> (Apache-2.0; its card names SGLang and
+NVIDIA Blackwell GPUs). They are Hugging Face checkpoints that vLLM serves, not GGUF files (<code>CatalogEntry::is_gguf()</code> is false): like the
+speech-to-text checkpoints they list every shard in <code>files()</code> with its own hash and carry the Hub commit in <code>revision()</code>, and
+<code>hw::plan</code> never picks them. An app that runs vLLM chooses one with <code>hw::by_purpose(Purpose::Chat)</code>.</p>
 <h3>Model limits (0.5.4)</h3>
 <p>A client fitting images, audio or a video's frames to a model needs that model's limits, and none are defaulted: what isn't
 known stays absent. <code>ModelLimits</code> holds the context the model runs with on the node (per slot, not the trained context),
