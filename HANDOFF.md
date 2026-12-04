@@ -2,6 +2,10 @@
 
 Running log for [weirdnet-site](https://github.com/WeirdBrains/weirdnet-site) ([net.weirdbrains.com](https://net.weirdbrains.com)), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-04: deploy verified for weirdnet-streaming and the SongNotes crates
+
+Content commit [`dc57933`](https://github.com/WeirdBrains/weirdnet-site/commit/dc57933), Pages run [47370536374](https://github.com/WeirdBrains/weirdnet-site/actions/runs/47370536374) green (build and deploy); the live [weirdnet-streaming page](https://net.weirdbrains.com/crates/streaming) shows v0.1.0 and the other ten new pages answer. Screenshots (headless Chromium in a virtual X display, nothing on the live desktop) of the crates index and the streaming page are in `~/icon-shots/site/` on the build machine.
+
 ## 2026-12-04: weirdnet-streaming and the other SongNotes crates
 
 What changed (`lib/content/crates.dart`, `lib/pages/crates.dart`; the commit that adds this entry):
