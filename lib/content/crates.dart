@@ -107,7 +107,7 @@ const crates = <Crate>[
   ),
   Crate(
     slug: 'relay',
-    version: '0.6.1',
+    version: '0.7.0',
     binary: true,
     group: 'Network',
     tagline: 'A relay and bootstrap node you can run: circuit relay v2, Kademlia server, an info page.',
@@ -120,10 +120,11 @@ const crates = <Crate>[
       'Kademlia server mode and the <code>/weirdnet/relay/1</code> provider record, so nodes find relays they were not configured with.',
       'Its node key and state in a SQLCipher database (<code>weirdnet-storage</code>), keyed from a systemd credential.',
       'A names server (<code>/weirdnet/names/2</code>, weirdnet-net 0.8) for signed peer records, kept in the same database.',
+      'A presence directory (<code>[presence]</code>, from 0.7.0, off by default) on <code>/weirdnet/presence/1</code> from <a href="/crates/presence">weirdnet-presence</a>: signed, short-lived records kept in memory, and an identity ban list (<code>ban-identity</code>, <code>unban-identity</code>, <code>banned-identities</code>).',
       'An info page: HTML at <code>/</code> and <code>/.well-known/weirdnet-relay.json</code>.',
       'A TOML config file, flags and environment variables; structured logs; a hardened systemd unit.',
     ],
-    dependsOn: ['net', 'storage', 'push', 'update'],
+    dependsOn: ['net', 'storage', 'push', 'update', 'presence'],
     usedBy: ['<a href="https://weirdbrains.com">WeirdBrains</a> public relays', 'self-hosters'],
   ),
   Crate(
@@ -558,7 +559,7 @@ pooled.insert(&scope, &embedding, CachedAnswer::from(&answer)).await?;''',
   ),
   Crate(
     slug: 'media',
-    version: '0.1.0',
+    version: '0.2.0',
     status: Status.fresh,
     tagline: 'Audio and video processing for clients and nodes: WAV and PCM in pure Rust, 16 kHz resampling, silence-aware chunking, long-audio transcription and long-text speech plans, SRT and WebVTT, video frame planning and extraction, and a hardened ffmpeg runner with a test fake.',
     about: [
@@ -574,10 +575,11 @@ pooled.insert(&scope, &embedding, CachedAnswer::from(&answer)).await?;''',
       '<code>subtitles</code>: SRT and WebVTT from segments.',
       '<code>audio</code>: normalization to 16 kHz mono WAV, soundtrack extraction from audio or video, and encoding to WAV, MP3, Opus or FLAC.',
       '<code>video</code>: <code>FrameSource</code> (<code>FfmpegSource</code> over the runner, <code>FakeSource</code> for tests), <code>plan_frames</code> (uniform, scene, hybrid, keyframes, fixed intervals), <code>extract_frames</code>, <code>thumbnail</code>, <code>soundtrack</code> and stream-copied <code>clip</code>s.',
+      '<code>waveform</code> (from 0.2.0): <code>Waveform</code>, an immutable interleaved <code>f32</code> buffer whose clones share the samples, for editing and mixing without rounding every step to 16 bits: gain (linear and dB), linear and equal-power fades (from <a href="/crates/dsp">weirdnet-dsp</a>), peak and RMS normalise, a peak ceiling (gain reduction, not clipping), constant-power pan, mono and stereo, slicing, and <code>mix</code> of <code>MixSource</code>s with a gain and a start offset (capped at 20 minutes at 48 kHz). <code>from_pcm</code> and <code>to_pcm</code> keep every <code>i16</code>; <code>from_wav</code> reads 8 to 32-bit integer and 32 and 64-bit float WAV, <code>to_wav</code> writes 16-bit, 24-bit or 32-bit float.',
       '<code>ffmpeg::Runner</code>: protocol and demuxer allowlists, no URLs and no shell, input as a canonical file or on a pipe, bounded output, time, address-space and priority limits, a Linux network namespace when allowed. <code>FakeRunner</code> validates jobs the same way and answers from rules or a <code>FakeMedia</code>.',
     ],
     example: r'''# Cargo.toml
-weirdnet-media = "0.1"
+weirdnet-media = "0.2"
 
 // main.rs
 use weirdnet_media::ffmpeg::{Input, Runner};
@@ -587,7 +589,8 @@ let runner = Runner::locate(Some("MYAPP_FFMPEG"))?;
 let source = FfmpegSource::new(&runner, Input::file("clip.mp4"));
 // count and edge come from the model's reported limits
 let (probe, frames) = extract_frames(&source, &FrameRequest::new(count).max_edge(edge).mode(Mode::Hybrid))?;''',
-    notes: 'Version 0.1.0 is on <a href="https://crates.io/crates/weirdnet-media/0.1.0">crates.io</a> (<a href="https://docs.rs/weirdnet-media/0.1.0">docs.rs</a>, <a href="https://github.com/WeirdBrains/weirdnet-media">repository</a>). Its only dependencies are serde, serde_json and, on Unix, libc. The ffmpeg-backed tests run where ffmpeg is installed; the rest run against the fake runner.',
+    notes: 'Version 0.2.0 is on <a href="https://crates.io/crates/weirdnet-media/0.2.0">crates.io</a> (<a href="https://docs.rs/weirdnet-media/0.2.0">docs.rs</a>, <a href="https://github.com/WeirdBrains/weirdnet-media">repository</a>). Its only dependencies are serde, serde_json, weirdnet-dsp (for the waveform fades and level maths, from 0.2.0) and, on Unix, libc. The ffmpeg-backed tests run where ffmpeg is installed; the rest run against the fake runner.',
+    dependsOn: ['dsp'],
     origin: 'Bragi’s video sampler',
   ),
   Crate(
@@ -1115,6 +1118,7 @@ alerter.observe(&Observation::new("disk", serde_json::json!({"path": "/", "free_
       '<code>open_session</code>, <code>publish</code> and <code>list</code>: the client, with <code>Signed::sign</code> making a record.',
     ],
     dependsOn: ['service'],
+    usedBy: ['weirdnet-relay'],
     notes: 'Version 0.1.1 is on <a href="https://crates.io/crates/weirdnet-presence/0.1.1">crates.io</a> (<a href="https://docs.rs/weirdnet-presence/0.1.1">docs.rs</a>, <a href="https://github.com/WeirdBrains/weirdnet-presence">repository</a>).',
   ),
 ];

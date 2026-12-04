@@ -232,14 +232,22 @@ stops a site.</li>
 <li><b>Dynamic DNS</b> (<code>[ddns]</code>, from 0.5.0, off by default): through grindvakt-core, keeps <code>A</code>,
 <code>AAAA</code> and <code>_dnsaddr</code> records current at DigitalOcean or DNSimple; never deletes records, and changes
 nothing when the zone is ambiguous.</li>
+<li><b>Presence directory</b> (<code>[presence]</code>, from 0.7.0, off by default): <a href="/crates/presence">weirdnet-presence</a>
+on <code>/weirdnet/presence/1</code>. A node publishes a signed record that says it is online, away or busy and refreshes it
+before it expires (60 seconds, refreshed every 30); anyone can page who is online for an app. The relay checks the signature,
+the time window, the ban list and a rate limit per identity on every publish, keeps records in memory only, and never sees a
+status line, a project or a last-seen time: those go node to node between trusted contacts. A running relay picks up
+<code>ban-identity</code> changes within seconds.</li>
 <li><b>Info page</b>: HTML at <code>/</code>, JSON at <code>/.well-known/weirdnet-relay.json</code>, <code>/healthz</code>, and
-the same document on <code>/weirdnet/relay/info/2</code>.</li>
+the same document on <code>/weirdnet/relay/info/2</code>. Its <code>presence</code> field and protocol list say whether the
+presence directory is on.</li>
 </ul>
 <p>Commands: <code>run</code> (default), <code>id</code>, <code>info</code>, <code>check-config</code>, <code>gen-key</code>,
-<code>ddns [--apply]</code>, <code>revoke-site</code>, <code>unrevoke-site</code>, <code>revoked-sites</code>. Every config key
+<code>ddns [--apply]</code>, <code>revoke-site</code>, <code>unrevoke-site</code>, <code>revoked-sites</code>, and from 0.7.0
+<code>ban-identity</code>, <code>unban-identity</code> and <code>banned-identities</code>. Every config key
 has a flag and a <code>WEIRDNET_RELAY_*</code> variable; flags win over the environment, which wins over the file. The
-systemd unit runs it as a dynamic user with no capabilities and a <code>@system-service</code> syscall filter. 0.6.0 is built
-on weirdnet-net 0.8.0.</p>
+systemd unit runs it as a dynamic user with no capabilities and a <code>@system-service</code> syscall filter. Since 0.6.0 it is
+built on weirdnet-net 0.8; 0.7.0 adds the presence directory and the identity ban list.</p>
 <h3>Moving to 0.6.0</h3>
 <p>0.6.0 moves to weirdnet-net 0.8, whose requests carry byte fields as CBOR byte strings. The names server is now
 <code>/weirdnet/names/2</code> and the info request <code>/weirdnet/relay/info/2</code> (were <code>/1</code>), so nodes on
@@ -1916,6 +1924,16 @@ turn splits at sentences and keeps its speaker. Each piece records its paragraph
 <code>joins</code> turns that into a 10 ms equal-power crossfade inside a paragraph and a 300 ms pause before a new paragraph or
 turn, for <code>pcm::concat</code>, which refuses pieces whose sample rate or channels differ. <code>audio::encode</code> writes WAV in
 Rust, or MP3, Opus or FLAC through ffmpeg.</p>
+<h3>Editing and mixing</h3>
+<p>From 0.2.0, <code>waveform::Waveform</code> holds interleaved <code>f32</code> samples, immutable, with clones that share them
+(so one can be handed to an audio thread), for editing and mixing where <code>Pcm</code>'s 16 bits would round every step. It
+has gain (linear and dB), fades (<code>FadeCurve::Linear</code> and <code>EqualPower</code> from
+<a href="/crates/dsp">weirdnet-dsp</a>), peak and RMS normalise, a peak ceiling that reduces gain rather than clipping,
+constant-power pan, mono and stereo, and slicing. <code>mix</code> sums <code>MixSource</code>s, each with a gain and a start
+offset, up to 20 minutes at 48 kHz. <code>from_pcm</code> and <code>to_pcm</code> convert to and from <code>Pcm</code> and every
+<code>i16</code> value survives the round trip; <code>from_wav</code> reads 8, 16, 24 and 32-bit integer and 32 and 64-bit float WAV
+(extensible headers, any chunk order, streamed sizes, never allocating from a header's claim), and
+<code>to_wav(WavFormat)</code> writes 16-bit, 24-bit or 32-bit float.</p>
 <h3>Video</h3>
 <p><code>FrameSource</code> is the decoder seam: <code>probe</code>, <code>frame_at</code>, <code>scenes</code>, <code>keyframes</code> and
 <code>audio</code>. <code>FfmpegSource</code> implements it over the runner (JPEG frames through <code>image2pipe</code>, scene scores from

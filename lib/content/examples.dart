@@ -711,7 +711,7 @@ fn main() {
   ),
   'media': Example(
     r'''[dependencies]
-weirdnet-media = "0.1.0"''',
+weirdnet-media = "0.2.0"''',
     r'''// Narration split to fit a speech model and stitched back, and a long clip cut for a
 // transcriber with its transcript as SRT. Synthesis and transcription are stand-ins here.
 use weirdnet_media::pcm::{concat, encode_wav, tone};

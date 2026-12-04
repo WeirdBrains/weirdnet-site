@@ -2,6 +2,15 @@
 
 Running log for [weirdnet-site](https://github.com/WeirdBrains/weirdnet-site) ([net.weirdbrains.com](https://net.weirdbrains.com)), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-04: weirdnet-media 0.2.0 and weirdnet-relay 0.7.0
+
+What changed (the commit that adds this entry), from the crates' published READMEs and CHANGELOGs:
+
+- `weirdnet-media` 0.1.0 → 0.2.0: the `waveform` module (`Waveform`, fades from weirdnet-dsp, normalise, ceiling, pan, `mix`, `from_wav`/`to_wav`) in the crate entry and an "Editing and mixing" section in the guide; Cargo line `"0.2"`, crates.io/docs.rs links, the weirdnet-dsp dependency (`dependsOn: ['dsp']`). The usage example (`tool/examples/media.rs`) now pins 0.2.0 and builds and runs against it unchanged.
+- `weirdnet-relay` 0.6.1 → 0.7.0: the `[presence]` directory (weirdnet-presence on `/weirdnet/presence/1`) and the `ban-identity`, `unban-identity`, `banned-identities` commands in the crate entry, guide and commands list; the info document's `presence` field; the Run a relay callout and sample `software` string say 0.7. weirdnet-presence lists weirdnet-relay as a user. The WeirdBrains relay itself still reports `weirdnet-relay/0.6.0`, so the guide's statement about what it runs is unchanged.
+- Descriptions on crates.io did not change for either crate.
+- Checked: `check_crates.py --strict` clean (46 on crates.io, 46 on the site), `dart analyze` clean, `jaspr build`, `check_links.py` (0 errors).
+
 ## 2026-12-04: deploy verified for weirdnet-streaming and the SongNotes crates
 
 Content commit [`dc57933`](https://github.com/WeirdBrains/weirdnet-site/commit/dc57933), Pages run [47370536374](https://github.com/WeirdBrains/weirdnet-site/actions/runs/47370536374) green (build and deploy); the live [weirdnet-streaming page](https://net.weirdbrains.com/crates/streaming) shows v0.1.0 and the other ten new pages answer. Screenshots (headless Chromium in a virtual X display, nothing on the live desktop) of the crates index and the streaming page are in `~/icon-shots/site/` on the build machine.

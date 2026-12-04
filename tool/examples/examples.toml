@@ -80,4 +80,4 @@ run = false
 deps = { weirdnet-ext-proto = "0.1.1" }
 
 [media]
-deps = { weirdnet-media = "0.1.0" }
+deps = { weirdnet-media = "0.2.0" }

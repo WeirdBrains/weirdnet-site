@@ -33,7 +33,7 @@ class RelayPage extends StatelessComponent {
 
 final _html =
     '''
-<div class="callout">weirdnet-relay 0.6 is out: <a href="https://github.com/WeirdBrains/weirdnet-relay">github.com/WeirdBrains/weirdnet-relay</a>. It runs weirdnet-net 0.8, so its names server and info request are <code>/2</code> and answer 0.8 nodes only. The commands and settings below work the same in 0.6; later versions add the optional sections in the <a href="/crates/relay">crate guide</a>.</div>
+<div class="callout">weirdnet-relay 0.7 is out: <a href="https://github.com/WeirdBrains/weirdnet-relay">github.com/WeirdBrains/weirdnet-relay</a>. It adds an optional presence directory and an identity ban list. Since 0.6 it runs weirdnet-net 0.8, so its names server and info request are <code>/2</code> and answer 0.8 nodes only. The commands and settings below work the same in 0.7; the optional sections are in the <a href="/crates/relay">crate guide</a>.</div>
 <h2 id="what">What a relay does</h2>
 <ul>
 <li><b>Circuit relay v2</b>: nodes behind NAT reserve a slot and are reachable through <code>…/p2p/RELAY/p2p-circuit/p2p/NODE</code>.
@@ -121,7 +121,7 @@ no capabilities.</p>
   "v": 1,
   "name": "My relay",
   "contact": "abuse@example.com",
-  "software": "weirdnet-relay/0.6.0",
+  "software": "weirdnet-relay/0.7.0",
   "peer_id": "12D3KooW…",
   "addrs": ["/dns4/relay.example.com/tcp/4747/p2p/12D3KooW…",
             "/dns4/relay.example.com/udp/4747/quic-v1/p2p/12D3KooW…"],
