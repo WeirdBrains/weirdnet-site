@@ -2,6 +2,20 @@
 
 Running log for [weirdnet-site](https://github.com/WeirdBrains/weirdnet-site) ([net.weirdbrains.com](https://net.weirdbrains.com)), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-04: weirdnet-streaming and the other SongNotes crates
+
+What changed (`lib/content/crates.dart`, `lib/pages/crates.dart`; the commit that adds this entry):
+
+- New entry [weirdnet-streaming](https://net.weirdbrains.com/crates/streaming) 0.1.0 ([crates.io](https://crates.io/crates/weirdnet-streaming/0.1.0), [docs.rs](https://docs.rs/weirdnet-streaming/0.1.0), [repository](https://github.com/WeirdBrains/weirdnet-streaming)): streams, clocks and remote routing from audio-stream, plus the follow-transport protocol and the loop-positioned streams for record-along.
+- Entries for the other published SongNotes crates that had none: [weirdnet-audio-stream](https://net.weirdbrains.com/crates/audio-stream) 0.3.2 (the deprecation shim that re-exports weirdnet-streaming), [audio-route](https://net.weirdbrains.com/crates/audio-route) 0.1.0, [audio-engine](https://net.weirdbrains.com/crates/audio-engine) 0.5.0, [dsp](https://net.weirdbrains.com/crates/dsp) 0.3.0, [audio-plugin](https://net.weirdbrains.com/crates/audio-plugin) 0.3.0, [audio-record](https://net.weirdbrains.com/crates/audio-record) 0.3.0, [collab](https://net.weirdbrains.com/crates/collab) 0.3.0, [songnotes](https://net.weirdbrains.com/crates/songnotes) 0.11.0, [contacts](https://net.weirdbrains.com/crates/contacts) 0.1.0 and [presence](https://net.weirdbrains.com/crates/presence) 0.1.1. Each is written from the crate's own README.
+- Two new groups on the crates page, Collaboration and Audio, placed before Extensions and plugins.
+
+Checks run: `dart pub get`, `dart analyze` (clean), `python3 tool/check_crates.py` (46 of 46 crates on the site; two warnings, below), `jaspr build --sitemap-domain https://net.weirdbrains.com` (ok, 51 pages) and `python3 tool/check_links.py` (51 pages, 0 errors, 0 warnings; the external links were not fetched).
+
+Not done: weirdnet-media (the site says 0.1.0, crates.io has 0.2.0) and weirdnet-relay (the site says 0.6.1, 0.7.0 is out) show older versions; `check_crates.py --strict` fails on them. They are not new crates and were left as they are. No usage example was added to the new entries.
+
+What's left and next: the two stale versions above.
+
 ## 2026-12-02: weirdnet-model 0.5.7 catalog entries (Inkling 2 Mini, Qwen3-VL 8B, Qwen3.8 27B NVFP4)
 
 What changed (`lib/content/crates.dart`, `lib/content/guides.dart`; the commit that adds this entry):

@@ -6,7 +6,7 @@ import '../content/crates.dart';
 import '../site.dart';
 
 /// The order groups appear in; a group not listed here (a new entry's) comes last.
-const crateGroups = ['Network', 'Keys and storage', 'Identity and access', 'Extensions and plugins', 'Building blocks'];
+const crateGroups = ['Network', 'Keys and storage', 'Identity and access', 'Collaboration', 'Audio', 'Extensions and plugins', 'Building blocks'];
 
 List<String> groupsInUse() => [
   ...crateGroups.where((g) => crates.any((c) => c.group == g)),
