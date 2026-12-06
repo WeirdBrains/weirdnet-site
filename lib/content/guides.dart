@@ -1004,7 +1004,8 @@ A feature is on only when the node knows the model has it, and a list or limit i
 <code>narrowed_by</code> applies an operator's overrides, refusing anything that would widen what the engine reports.</p>
 <p>The request is <code>ClientFrame::Speak(SpeakRequest)</code>: <code>SpeakInput::Text</code>, a <code>Script</code> of
 <code>ScriptTurn { speaker, text }</code> or <code>Raw</code> input; an optional <code>Voice</code> (<code>Preset { name }</code>,
-<code>Design { description }</code> or <code>Clone { audio, format, text, consent }</code>, the clip as raw bytes, never stored);
+<code>Design { description }</code>, <code>Clone { audio, format, text, consent }</code>, the clip as raw bytes, never stored, or
+<code>Stored { reference }</code> since 0.5.14, a voice the serving node already holds, named by id or name and routed like a clone);
 per-speaker voices, <code>instructions</code>, <code>language</code>, <code>speed</code> in per mille, <code>seed</code>,
 <code>format</code>, <code>sample_rate</code> and <code>stream</code>. <code>SpeakRequest::check</code> refuses empty input, a clone
 without <code>consent</code> and a reference over 30 MiB before any backend opens. <code>SpeakRequest::needs()</code> gives the
@@ -1677,7 +1678,10 @@ voice (VoxCPM2's parenthesized prefix on llama-server, <code>instructions</code>
 per-request <code>cache_salt</code>); Drama 3 scripts as <code>&lt;|speaker:N|&gt;</code> tags; raw phonemes; speed, language, seed and
 format; and streaming with <code>stream_format: "audio"</code>. Audio comes back whole or as it streams, with format, sample rate and
 channels when known and usage in characters and milliseconds. A field the model ignores is named in <code>Meta::ignored</code>.
-Capability records naming the <code>vllm-omni</code> engine are new in 0.4.10; older nodes don't know that engine.</p>
+Capability records naming the <code>vllm-omni</code> engine are new in 0.4.10; older nodes don't know that engine. Since 0.4.16 a request whose
+voice is a <code>Voice::Stored</code> (weirdnet-agent 0.5.14), or a kind of voice this version doesn't know, is a 400 naming the model: the node
+resolves a stored voice into a reference clip before the engine is called, and an engine never speaks in its default voice because one got here
+unresolved.</p>
 <h3>Placement-lease fencing (0.4.11)</h3>
 <p>When one caller places models across nodes under a lease (such as a <a href="/crates/sync">weirdnet-sync</a> lease, whose term
 strictly increases with each new holder), a holder that was paused or cut off can wake up and keep sending loads and unloads after
@@ -1792,6 +1796,11 @@ Weirdnet extensions go under <code>weirdnet</code>: <code>language</code>, <code
 (a voice described in words), <code>ref_audio</code> (a base64 <code>data:</code> URL; remote and file URLs are never fetched) with
 <code>ref_text</code> and <code>consent: true</code> to clone a voice, <code>script</code>
 (<code>[{"speaker": 0, "text": "..."}]</code> instead of <code>input</code>) and <code>raw</code>.</p>
+<p>Since 0.2.6 <code>voice</code> may also be <code>{"stored": "&lt;id-or-name&gt;"}</code>: a voice the serving node holds
+(<a href="/crates/agent">weirdnet-agent</a> 0.5.14 <code>Voice::Stored</code>), spoken as a clone, so the model must clone. It takes no other
+field and can't be combined with <code>weirdnet.design</code> or <code>weirdnet.ref_audio</code>. A malformed <code>voice</code> object
+(<code>stored</code> not a string or empty, <code>stored</code> beside <code>id</code> or another field, an object with neither) is a 400 in
+OpenAI's error shape. A plain string voice and <code>{"id": name}</code> work as before.</p>
 <p>Before a node is asked, the bridge checks the request against the catalog's speech profile for the model
 (<a href="/crates/agent">weirdnet-agent</a> 0.5.11 <code>Catalog::route_speak</code>), or picks a speaker that covers it when no
 <code>model</code> is named. A voice, format or feature the model lacks is a 400 that names the model and what it has, for example
