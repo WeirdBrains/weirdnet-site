@@ -359,6 +359,13 @@ and SQLite built without SQLCipher is <code>StorageError::NoCipher</code>, so a 
 <li><b>Migrate</b>: <code>migrate(conn, migrations, upto, applied)</code> applies the ones not yet recorded in
 <code>schema_version</code>, all in one transaction, calling <code>applied</code> after each for data upgrades. Every call sets
 the pragma policy: foreign keys on, WAL, <code>synchronous = NORMAL</code>.</li>
+<li><b>Deleting for good</b> (0.1.3): <code>open_with</code> and <code>migrate_with</code> take <code>DbOptions</code>;
+<code>DbOptions::new().secure_delete(true)</code> sets <code>PRAGMA secure_delete = ON</code> on the connection and reads
+it back, so SQLite zeroes deleted content instead of leaving it in free pages. The setting is per connection (SQLCipher
+already turns it on for keyed databases; the option makes it explicit and covers unkeyed ones). Because <code>migrate</code>
+uses WAL, old pages can stay in the <code>-wal</code> file: <code>checkpoint_truncate</code> runs
+<code>PRAGMA wal_checkpoint(TRUNCATE)</code> and returns a <code>Checkpoint</code> whose <code>busy</code> flag says another
+connection held it back.</li>
 <li><b>Units of work</b>: <code>savepoint</code> and <code>begin</code>/<code>release</code>/<code>rollback</code>, which
 nest.</li>
 <li><b>Keys over time</b>: <code>rekey</code> re-encrypts in place; <code>encrypt_plaintext_in_place</code> converts a

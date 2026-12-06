@@ -170,7 +170,7 @@ const crates = <Crate>[
   ),
   Crate(
     slug: 'storage',
-    version: '0.1.2',
+    version: '0.1.3',
     group: 'Keys and storage',
     tagline: 'SQLCipher databases opened with a caller-supplied raw key, migrations, savepoints, hot standby replication with failover, and long-term retention.',
     about: [
@@ -181,6 +181,7 @@ const crates = <Crate>[
       '<code>open</code>, <code>open_readonly</code>, <code>open_in_memory</code>: open with a raw 32-byte key and verify it, in a private folder (0700) and file (0600).',
       '<code>rekey</code> and <code>encrypt_plaintext_in_place</code>.',
       '<code>migrate</code>: ordered migrations in one transaction, with a hook after each one.',
+      '<code>open_with</code> and <code>migrate_with</code> with <code>DbOptions</code> (0.1.3): <code>secure_delete</code> zeroes deleted content and is read back to check it took; <code>checkpoint_truncate</code> copies the WAL back into the file, empties the <code>-wal</code> file and reports busy and frame counts.',
       '<code>savepoint</code>, <code>begin</code>/<code>release</code>/<code>rollback</code>: all-or-nothing units that nest.',
       '<code>files</code> (private files written through a side file), <code>snapshot_to</code> (online copies), and <code>sync</code>: a trigger-kept change log, row codec and hash, three-way merge decisions.',
       '<code>replicate</code> (<code>replication</code> feature): a primary and hot standbys kept current from an append-only, hash-chained log written in the same transaction as the data, with epochs that fence an old primary, manual or automatic failover (a <a href="/crates/sync">weirdnet-sync</a> lease with <code>lease</code>), and fail-back.',
@@ -189,7 +190,7 @@ const crates = <Crate>[
     ],
     usedBy: ['Morph', 'weirdnet-relay', 'weirdnet-tls'],
     origin: 'Muninn',
-    notes: '0.1.2 is additive: replication, failover and retention sit behind new features, and the defaults are unchanged. Replication is asynchronous: a failover can lose the old primary’s last unreplicated writes, which that node rewinds and keeps. Retention triggers stop the app’s own code; someone holding the key can still rewrite the file, which verification, replicas and archives make evident.',
+    notes: '0.1.3 and 0.1.2 are additive: <code>open</code> and <code>migrate</code> are unchanged, replication, failover and retention sit behind features, and the defaults are unchanged. Replication is asynchronous: a failover can lose the old primary’s last unreplicated writes, which that node rewinds and keeps. Retention triggers stop the app’s own code; someone holding the key can still rewrite the file, which verification, replicas and archives make evident.',
   ),
   Crate(
     slug: 'vault',

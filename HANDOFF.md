@@ -2,6 +2,17 @@
 
 Running log for [weirdnet-site](https://github.com/WeirdBrains/weirdnet-site) ([net.weirdbrains.com](https://net.weirdbrains.com)), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-06: weirdnet-storage 0.1.3 (secure_delete and WAL truncate checkpoint)
+
+What changed (`lib/content/crates.dart`, `lib/content/guides.dart`, `tool/examples/examples.toml`, `lib/content/examples.dart`; the commit that adds this entry), from the crate's README and CHANGELOG:
+
+- [weirdnet-storage](https://net.weirdbrains.com/crates/storage) shows 0.1.3 ([crates.io](https://crates.io/crates/weirdnet-storage/0.1.3), [docs.rs](https://docs.rs/weirdnet-storage/0.1.3), tag [v0.1.3](https://github.com/WeirdBrains/weirdnet-storage/releases/tag/v0.1.3)): a part for `open_with`, `migrate_with`, `DbOptions` (`secure_delete`) and `checkpoint_truncate`, and the notes say 0.1.3 is additive. The guide gains a "Deleting for good" item under how it works.
+- The storage usage example now pins 0.1.3 (its code is unchanged); it was built and run against the published crate in a separate harness.
+- The description on crates.io did not change.
+
+Checks run: `dart pub get`, `dart analyze` (clean), `python3 tool/check_crates.py --strict` (46 of 46), `jaspr build --sitemap-domain https://net.weirdbrains.com` (ok), `python3 tool/check_links.py` (51 pages, 0 errors, 0 warnings).
+
+What's left and next: confirm the Pages deploy and the live storage page.
 ## 2026-12-06: weirdnet-sync 0.8.7 (log pruning)
 
 What changed (`lib/content/crates.dart`, `lib/content/guides.dart`; the commit that adds this entry), from the crate's README and CHANGELOG:

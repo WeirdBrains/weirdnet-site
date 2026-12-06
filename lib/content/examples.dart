@@ -83,7 +83,7 @@ fn main() -> weirdnet_keys::Result<()> {
   ),
   'storage': Example(
     r'''[dependencies]
-weirdnet-storage = { version = "0.1.2", features = ["replication", "retention"] }''',
+weirdnet-storage = { version = "0.1.3", features = ["replication", "retention"] }''',
     r'''// Open encrypted databases with raw keys, keep a hot standby current, and protect records
 // for seven years.
 use std::sync::Arc;
