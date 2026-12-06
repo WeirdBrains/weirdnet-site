@@ -6,14 +6,16 @@ Running log for [weirdnet-site](https://github.com/WeirdBrains/weirdnet-site) ([
 
 What changed (`lib/content/crates.dart`, `lib/content/guides.dart`; the commit that adds this entry), from the crates' CHANGELOGs:
 
-- [weirdnet-agent](https://net.weirdbrains.com/crates/agent) shows 0.5.14 ([crates.io](https://crates.io/crates/weirdnet-agent/0.5.14), [docs.rs](https://docs.rs/weirdnet-agent/0.5.14), tag [v0.5.14](https://github.com/WeirdBrains/weirdnet-agent/releases/tag/v0.5.14)): a "Stored voices (0.5.14)" part and the version notes (additive: `Voice::Stored { reference }`, `Voice::stored`, `SpeakRequest::stored`; `Voice` is `#[non_exhaustive]`). The model guide's speech request paragraph names the new voice.
+- [weirdnet-agent](https://net.weirdbrains.com/crates/agent) shows 0.5.14 ([crates.io](https://crates.io/crates/weirdnet-agent/0.5.14), [docs.rs](https://docs.rs/weirdnet-agent/0.5.14), tag [v0.5.14](https://github.com/WeirdBrains/weirdnet-agent/releases/tag/v0.5.14)): a "Stored voices (0.5.14)" part and the version notes (additive: `Voice::Stored { reference }`, `Voice::stored`, `SpeakRequest::stored`; `Voice` is `#[non_exhaustive]`). The agent guide's speech request paragraph names the new voice.
 - [weirdnet-openai](https://net.weirdbrains.com/crates/openai) shows 0.2.6 ([crates.io](https://crates.io/crates/weirdnet-openai/0.2.6), [docs.rs](https://docs.rs/weirdnet-openai/0.2.6), tag [v0.2.6](https://github.com/WeirdBrains/weirdnet-openai/releases/tag/v0.2.6)): a "Stored voices (0.2.6)" part, the version notes and a paragraph in the bridge guide's Speech section (`voice: {"stored": "<id-or-name>"}`, the 400s).
 - [weirdnet-backends](https://net.weirdbrains.com/crates/backends) shows 0.4.16 ([crates.io](https://crates.io/crates/weirdnet-backends/0.4.16), [docs.rs](https://docs.rs/weirdnet-backends/0.4.16), tag [v0.4.16](https://github.com/WeirdBrains/weirdnet-backends/releases/tag/v0.4.16)): a "Stored voices (0.4.16)" part, the version notes and a sentence in the backends guide (an unresolved stored voice is refused, not spoken in the default voice).
 - Descriptions on crates.io did not change for any of the three.
 
 Checks run: `dart pub get`, `dart analyze` (clean), `python3 tool/check_crates.py --strict` (46 of 46), `jaspr build --sitemap-domain https://net.weirdbrains.com` (ok), `python3 tool/check_links.py` (51 pages, 0 errors, 0 warnings) and `--external` (the only error was the docs.rs page of weirdnet-backends 0.4.16, which docs.rs had not built yet; the rest were docs.rs 429 rate limits).
 
-What's left and next: Pages run and the live pages, then re-check the weirdnet-backends 0.4.16 docs.rs link once docs.rs has built it.
+Deployed: content commit [`2a0a26b`](https://github.com/WeirdBrains/weirdnet-site/commit/2a0a26b7d71b0c4fc61b3aa276c4128f43fdf7cd), Pages run [47666302741](https://github.com/WeirdBrains/weirdnet-site/actions/runs/47666302741) green (build and deploy); the live [agent](https://net.weirdbrains.com/crates/agent), [openai](https://net.weirdbrains.com/crates/openai) and [backends](https://net.weirdbrains.com/crates/backends) pages show the "Stored voices" parts and the new versions. After docs.rs built weirdnet-backends 0.4.16, `check_links.py --external` was clean (252 external, 0 errors, 0 warnings).
+
+What's left and next: nothing for these releases.
 
 ## 2026-12-04: weirdnet-media 0.2.0 and weirdnet-relay 0.7.0
 
