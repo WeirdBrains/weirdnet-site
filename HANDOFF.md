@@ -2,6 +2,17 @@
 
 Running log for [weirdnet-site](https://github.com/WeirdBrains/weirdnet-site) ([net.weirdbrains.com](https://net.weirdbrains.com)), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-06: weirdnet-sync 0.8.7 (log pruning)
+
+What changed (`lib/content/crates.dart`, `lib/content/guides.dart`; the commit that adds this entry), from the crate's README and CHANGELOG:
+
+- [weirdnet-sync](https://net.weirdbrains.com/crates/sync) shows 0.8.7 ([crates.io](https://crates.io/crates/weirdnet-sync/0.8.7), [docs.rs](https://docs.rs/weirdnet-sync/0.8.7), tag [v0.8.7](https://github.com/WeirdBrains/weirdnet-sync/releases/tag/v0.8.7)): "an op log with pruning" in the tagline, a pruning part (`OpLog::prune_superseded`, `prune_tombstones`, `PrunePolicy`, `PruneReport`, `Compaction`, `LogEntry::is_stub`), the 0.8.7 version note (additive, wire-compatible) and a "Pruning the log (0.8.7)" section in the guide.
+- The sync usage example (`tool/examples/sync.rs`, clocks and merge only) still pins 0.8.2; nothing it uses changed.
+
+Checks run: `dart pub get`, `dart analyze` (clean), `python3 tool/check_crates.py` (46 of 46 listed; `--strict` flags only weirdnet-storage, 0.1.2 here and 0.1.3 on crates.io, which another job is releasing and updating), `jaspr build --sitemap-domain https://net.weirdbrains.com` (ok), `python3 tool/check_links.py` (51 pages, 0 errors, 0 warnings).
+
+What's left and next: confirm the Pages deploy and the live sync page.
+
 ## 2026-12-06: stored voices (weirdnet-agent 0.5.14, weirdnet-openai 0.2.6, weirdnet-backends 0.4.16)
 
 What changed (`lib/content/crates.dart`, `lib/content/guides.dart`; the commit that adds this entry), from the crates' CHANGELOGs:

@@ -2323,6 +2323,34 @@ device does not ask for a type outside its own grant; that type comes back <code
 <li>Nothing changes on the wire: a server answers each request on its own, so a 0.7.1 or 0.8.0 to 0.8.4 peer serves a
 <code>pull_types</code> session too, with one <code>Hello</code>.</li>
 </ul>
+<h3>Pruning the log (0.8.7)</h3>
+<p>The log keeps every entry, so a record written many times, or a large chunked value replaced several times, keeps every
+old copy on every device that holds it. <code>OpLog::prune_superseded(&amp;PrunePolicy::new(["ymir.voice"]))</code> turns each
+entry of the listed types that a later entry of the same record supersedes (by HLC, across nodes) into a <em>stub</em>: it
+keeps <code>node_id</code>, <code>seq</code>, <code>hlc</code>, <code>typ</code> and <code>record_id</code> and drops <code>op</code> and
+the value (<code>LogEntry::is_stub</code>). Seqs stay contiguous, so cursors don't move.</p>
+<ul>
+<li>Only an entry this log can serve (within <code>OpLog::cursor_for</code>) supersedes another, so a puller can always get the
+replacement from the same device.</li>
+<li>Chunks (on by default; <code>PrunePolicy::keep_chunks</code> turns them off): a chunk that only stubbed values referenced
+becomes a stub too. A chunk still referenced by a remaining value of the type, or by no value held yet, stays.</li>
+<li><code>OpLog::prune_tombstones(&amp;policy, now_ms, is_tombstone, every_peer_past)</code> drops a record's delete and
+everything before it once <code>can_gc_tombstone</code> allows it: 90 days old and every known peer past the delete. The app
+says which entries are deletes and whether every peer has applied one.</li>
+<li>List only types whose every entry replaces the whole record (last writer wins), and prune the live state, not a snapshot
+that is merged back later.</li>
+</ul>
+<p>Stubs never go on the wire. <code>OpLog::page</code> and <code>OpLog::page_of_type</code> walk past them as they walk past
+seqs of other types, and <code>Page.to_seq</code> covers them, so pullers of any version from 0.7.1 move their cursors past a
+stub without receiving it; this was checked over the wire against the published 0.8.2 and 0.8.6. <code>SyncState::latest_entries</code>
+skips stubs and <code>SyncState::read</code> refuses one. An app that walks <code>OpLog::iter</code> itself treats a stub as no
+value: it never applies one or decodes its empty <code>op</code>.</p>
+<p>Each run returns a <code>PruneReport</code>: every <code>(node, seq)</code> it stubbed, so the app can rewrite what it
+persisted for those entries, and counts of entries, chunks, tombstones and payload bytes dropped.
+<code>OpLog::compaction()</code> is a serializable <code>Compaction</code> watermark (per node, the highest seq stubbed, and
+totals); persist it with the log and restore it with <code>OpLog::set_compaction</code>. A persisted range of a node's seqs
+entirely above <code>Compaction::stubbed_to(node)</code> holds no stub. Stubs persist as ordinary entries and come back
+through <code>OpLog::integrate</code>.</p>
 <h3>A device linked elsewhere (0.5.2)</h3>
 <p>Before 0.5.2 a node answering a pull listed only revoked certificates, so a device linked on another device (no revocation and
 no rotation, so no epoch change) reached the rest only by luck, and a pass could finish without error while the new device stayed
