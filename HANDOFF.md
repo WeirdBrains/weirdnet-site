@@ -2,6 +2,12 @@
 
 Running log for [weirdnet-site](https://github.com/WeirdBrains/weirdnet-site) ([net.weirdbrains.com](https://net.weirdbrains.com)), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-06: deploy verified for weirdnet-sync 0.8.7
+
+Content commit [`ef79d60`](https://github.com/WeirdBrains/weirdnet-site/commit/ef79d609dd1612fd7f2e29e133bb31e8c5b295be), Pages run [47679340482](https://github.com/WeirdBrains/weirdnet-site/actions/runs/47679340482) green (build and deploy); later deploys ([47679431358](https://github.com/WeirdBrains/weirdnet-site/actions/runs/47679431358), [47679944631](https://github.com/WeirdBrains/weirdnet-site/actions/runs/47679944631)) carry it. The live [sync page](https://net.weirdbrains.com/crates/sync) shows 0.8.7 and the "Pruning the log (0.8.7)" section; docs.rs built 0.8.7.
+
+What's left and next: nothing for this release.
+
 ## 2026-12-06: weirdnet-storage 0.1.3 (secure_delete and WAL truncate checkpoint)
 
 What changed (`lib/content/crates.dart`, `lib/content/guides.dart`, `tool/examples/examples.toml`, `lib/content/examples.dart`; the commit that adds this entry), from the crate's README and CHANGELOG:
