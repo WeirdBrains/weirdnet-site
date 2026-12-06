@@ -12,7 +12,9 @@ What changed (`lib/content/crates.dart`, `lib/content/guides.dart`, `tool/exampl
 
 Checks run: `dart pub get`, `dart analyze` (clean), `python3 tool/check_crates.py --strict` (46 of 46), `jaspr build --sitemap-domain https://net.weirdbrains.com` (ok), `python3 tool/check_links.py` (51 pages, 0 errors, 0 warnings).
 
-What's left and next: confirm the Pages deploy and the live storage page.
+Deployed: content commit [`dc3bb73`](https://github.com/WeirdBrains/weirdnet-site/commit/dc3bb73), Pages run [47679431358](https://github.com/WeirdBrains/weirdnet-site/actions/runs/47679431358) green (build and deploy); the live [storage page](https://net.weirdbrains.com/crates/storage) shows 0.1.3 and the new guide item. `check_links.py --external`: 0 errors on 51 pages (252 external links).
+
+What's left and next: nothing for this release.
 ## 2026-12-06: weirdnet-sync 0.8.7 (log pruning)
 
 What changed (`lib/content/crates.dart`, `lib/content/guides.dart`; the commit that adds this entry), from the crate's README and CHANGELOG:
