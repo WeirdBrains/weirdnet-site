@@ -110,9 +110,13 @@ idle for 60 s ends.</li>
 unacknowledged bytes and per-protocol limits; a stream both sides have ended stops counting against
 <code>Limits::max_streams</code> (0.8.3). Sealed streams are bound to an exchange.</li>
 <li><b>Content</b> (<code>/weirdnet/content/1</code>): content-defined chunks of 16 to 256 KiB addressed by BLAKE3; a file's
-root is the hash of its index, so an edit moves only the chunks around it. A user-signed <code>Manifest</code> maps paths to
-roots. <code>fetch</code> pulls from one or several sources and checks every chunk; <code>fetch_range</code> gets a byte range;
-public content goes in the DHT as provider records.</li>
+root is the hash of its index, so an edit moves only the chunks around it. Since 0.9.0 <code>add_bytes</code> and
+<code>add_reader</code> return a <code>FileRef</code>; files past 1,864,134 chunks get a tree index, so there is no per-file
+limit, while smaller ones keep the 0.8 flat index and its roots. A <code>Manifest</code> maps paths to roots, signed by a user
+key or (v2) by k of n delegates. <code>Fetch</code> pulls several roots from one or several sources, checks every chunk,
+reports progress, and ends in a typed <code>FetchError</code> when it can't finish; <code>fetch</code> and
+<code>fetch_range</code> wrap it. <code>serve</code> answers as a <code>ServePolicy</code> decides. Public content goes in the DHT
+as provider records.</li>
 <li><b>Providing many keys</b> (0.8.4): a node provides any number of keys (<code>Node::provide</code>, or
 <code>provide_many</code> for a batch), where libp2p's default store stopped at 1,024. It announces new keys first and
 republishes each one every 12 hours, 10 per second with 16 under way by default, so thousands of roots don't go out at once.

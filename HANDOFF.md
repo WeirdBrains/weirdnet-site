@@ -2,6 +2,17 @@
 
 Running log for [weirdnet-site](https://github.com/WeirdBrains/weirdnet-site) ([net.weirdbrains.com](https://net.weirdbrains.com)), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-14: weirdnet-net 0.9.0 (content at scale)
+
+What changed (`lib/content/crates.dart`, `lib/content/guides.dart`; the commit that adds this entry), from the crate's README and CHANGELOG:
+
+- [weirdnet-net](https://net.weirdbrains.com/crates/net) shows 0.9.0 ([crates.io](https://crates.io/crates/weirdnet-net/0.9.0), [docs.rs](https://docs.rs/weirdnet-net/0.9.0), tag [v0.9.0](https://github.com/WeirdBrains/weirdnet-net/releases/tag/v0.9.0)): a `content` part (tree index, `FileRef`, `Fetch`, `ServePolicy`, delegated manifests) and the 0.9.0 version note (breaking for the content API only). The guide's Content item describes 0.9.
+- The usage examples don't use the content API and keep their pinned versions.
+
+Checks run: `dart pub get`, `dart analyze` (clean), `python3 tool/check_crates.py --strict` (clean), `jaspr build --sitemap-domain https://net.weirdbrains.com` (ok), `python3 tool/check_links.py` (51 pages, 0 errors, 0 warnings).
+
+What's left and next: verify the deploy; dependents' 0.9-compatible versions follow.
+
 ## 2026-12-14: weirdnet-net 0.8.5 deploy verified
 
 What changed: nothing in the site. The Pages run for [`bbdda76`](https://github.com/WeirdBrains/weirdnet-site/commit/bbdda76) succeeded, and the live [weirdnet-net page](https://net.weirdbrains.com/crates/net) shows 0.8.5, the new part and the "DHT mode, relay addresses and placed chunks (0.8.5)" guide item.
