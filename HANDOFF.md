@@ -2,6 +2,17 @@
 
 Running log for [weirdnet-site](https://github.com/WeirdBrains/weirdnet-site) ([net.weirdbrains.com](https://net.weirdbrains.com)), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-14: weirdnet-net 0.8.4 (providing many keys)
+
+What changed (`lib/content/crates.dart`, `lib/content/guides.dart`; the commit that adds this entry), from the crate's README and CHANGELOG:
+
+- [weirdnet-net](https://net.weirdbrains.com/crates/net) shows 0.8.4 ([crates.io](https://crates.io/crates/weirdnet-net/0.8.4), [docs.rs](https://docs.rs/weirdnet-net/0.8.4), tag [v0.8.4](https://github.com/WeirdBrains/weirdnet-net/releases/tag/v0.8.4)): a `provide` part (`Node::provide_many`, `set_provide_limits`, `provide_status`, `ProvideLimits`, `ProvideStatus`) and the 0.8.4 version note (additive). The net guide gains a "Providing many keys (0.8.4)" item under app calls, streams and content.
+- No usage example uses providers, so none changed.
+
+Checks run: `dart pub get`, `dart analyze` (clean), `python3 tool/check_crates.py --strict` (46 of 46), `jaspr build --sitemap-domain https://net.weirdbrains.com` (ok), `python3 tool/check_links.py` (51 pages, 0 errors, 0 warnings).
+
+What's left and next: verify the deploy.
+
 ## 2026-12-06: deploy verified for weirdnet-sync 0.8.7
 
 Content commit [`ef79d60`](https://github.com/WeirdBrains/weirdnet-site/commit/ef79d609dd1612fd7f2e29e133bb31e8c5b295be), Pages run [47679340482](https://github.com/WeirdBrains/weirdnet-site/actions/runs/47679340482) green (build and deploy); later deploys ([47679431358](https://github.com/WeirdBrains/weirdnet-site/actions/runs/47679431358), [47679944631](https://github.com/WeirdBrains/weirdnet-site/actions/runs/47679944631)) carry it. The live [sync page](https://net.weirdbrains.com/crates/sync) shows 0.8.7 and the "Pruning the log (0.8.7)" section; docs.rs built 0.8.7.

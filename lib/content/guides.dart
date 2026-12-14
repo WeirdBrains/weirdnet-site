@@ -113,6 +113,11 @@ unacknowledged bytes and per-protocol limits; a stream both sides have ended sto
 root is the hash of its index, so an edit moves only the chunks around it. A user-signed <code>Manifest</code> maps paths to
 roots. <code>fetch</code> pulls from one or several sources and checks every chunk; <code>fetch_range</code> gets a byte range;
 public content goes in the DHT as provider records.</li>
+<li><b>Providing many keys</b> (0.8.4): a node provides any number of keys (<code>Node::provide</code>, or
+<code>provide_many</code> for a batch), where libp2p's default store stopped at 1,024. It announces new keys first and
+republishes each one every 12 hours, 10 per second with 16 under way by default, so thousands of roots don't go out at once.
+<code>ProvideLimits</code> (through <code>set_provide_limits</code>) sets the pace and how many keys (65,536) and records
+(4,096) it keeps for other peers; <code>provide_status</code> shows how far it has got.</li>
 <li><b>Membership</b>: owner-signed <code>Membership</code>s with a role, <code>MemberRevocation</code>s, presenting one on a
 stream (<code>check_presented</code> ties it to the node speaking), and signed <code>JoinRequest</code>s on
 <code>/weirdnet/join/1</code> with rate limits and a host queue.</li>
