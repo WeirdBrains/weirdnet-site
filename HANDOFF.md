@@ -2,6 +2,12 @@
 
 Running log for [weirdnet-site](https://github.com/WeirdBrains/weirdnet-site) ([net.weirdbrains.com](https://net.weirdbrains.com)), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-14: weirdnet-net 0.8.5 deploy verified
+
+What changed: nothing in the site. The Pages run for [`bbdda76`](https://github.com/WeirdBrains/weirdnet-site/commit/bbdda76) succeeded, and the live [weirdnet-net page](https://net.weirdbrains.com/crates/net) shows 0.8.5, the new part and the "DHT mode, relay addresses and placed chunks (0.8.5)" guide item.
+
+Checks run: the Pages workflow result and a fetch of the live page. Not tested: nothing else. What's left and next: nothing for 0.8.5.
+
 ## 2026-12-14: weirdnet-net 0.8.5 (DHT mode, relay addresses, placed chunks)
 
 What changed (`lib/content/crates.dart`, `lib/content/guides.dart`; the commit that adds this entry), from the crate's README and CHANGELOG:
