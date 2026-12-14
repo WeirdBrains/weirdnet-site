@@ -2,6 +2,13 @@
 
 Running log for [weirdnet-site](https://github.com/WeirdBrains/weirdnet-site) ([net.weirdbrains.com](https://net.weirdbrains.com)), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-14: exchange 0.3.0 page deploy verified
+
+- What changed: nothing in the site; [2c06fb1](https://github.com/WeirdBrains/weirdnet-site/commit/2c06fb1) deployed (Pages run 49383636741, build and deploy passed) and the live page https://net.weirdbrains.com/crates/exchange/ shows 0.3.0.
+- Checks run: fetched the live exchange page after the deploy.
+- Not tested: every page in a browser.
+- What's left and next: nothing for the weirdnet-net 0.9 releases.
+
 ## 2026-12-14: weirdnet-exchange 0.3.0 page
 
 - What changed: the exchange page lists 0.3.0 (weirdnet-service 0.2 and weirdnet-vault 0.2). Commit: the one that adds this entry.
