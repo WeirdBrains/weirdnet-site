@@ -2,6 +2,12 @@
 
 Running log for [weirdnet-site](https://github.com/WeirdBrains/weirdnet-site) ([net.weirdbrains.com](https://net.weirdbrains.com)), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-14: weirdnet-net 0.8.4 deploy verified
+
+What changed: nothing in the site. The Pages run for [`e0846c0`](https://github.com/WeirdBrains/weirdnet-site/commit/e0846c0) succeeded, and the live [weirdnet-net page](https://net.weirdbrains.com/crates/net) shows 0.8.4 and the providing-many-keys section.
+
+Checks run: the Pages workflow result and a fetch of the live page. Not tested: nothing else. What's left and next: nothing for 0.8.4.
+
 ## 2026-12-14: weirdnet-net 0.8.4 (providing many keys)
 
 What changed (`lib/content/crates.dart`, `lib/content/guides.dart`; the commit that adds this entry), from the crate's README and CHANGELOG:
