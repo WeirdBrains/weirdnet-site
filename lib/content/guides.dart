@@ -210,8 +210,8 @@ its stream. <code>Live</code> is a local copy of a topic's state that reconnects
 messages.</p>
 ''',
     features: [
-      '<code>net</code> (default): <code>Server</code>, <code>NetDialer</code>, stream channels and credential helpers over weirdnet-net 0.8.',
-      '<code>roster</code>: <code>RosterAuth</code> (weirdnet-sync 0.8).',
+      '<code>net</code> (default): <code>Server</code>, <code>NetDialer</code>, stream channels and credential helpers over weirdnet-net 0.9.',
+      '<code>roster</code>: <code>RosterAuth</code> (weirdnet-sync 0.9).',
       '<code>access</code>: <code>MembershipAuth</code> (weirdnet-access).',
     ],
   ),
