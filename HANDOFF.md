@@ -2,6 +2,17 @@
 
 Running log for [weirdnet-site](https://github.com/WeirdBrains/weirdnet-site) ([net.weirdbrains.com](https://net.weirdbrains.com)), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-14: weirdnet-net 0.8.5 (DHT mode, relay addresses, placed chunks)
+
+What changed (`lib/content/crates.dart`, `lib/content/guides.dart`; the commit that adds this entry), from the crate's README and CHANGELOG:
+
+- [weirdnet-net](https://net.weirdbrains.com/crates/net) shows 0.8.5 ([crates.io](https://crates.io/crates/weirdnet-net/0.8.5), [docs.rs](https://docs.rs/weirdnet-net/0.8.5), tag [v0.8.5](https://github.com/WeirdBrains/weirdnet-net/releases/tag/v0.8.5)): a part for `Node::set_dht_mode`, `DhtMode`, `Status::relay_advertising`, `Event::RelayNotAdvertising` and the placed `ChunkStore` methods, and the 0.8.5 version note (additive, roots unchanged). The net guide gains a "DHT mode, relay addresses and placed chunks (0.8.5)" item.
+- No usage example uses these, so none changed.
+
+Checks run: `dart pub get`, `dart analyze` (clean), `python3 tool/check_crates.py --strict` (clean), `jaspr build --sitemap-domain https://net.weirdbrains.com` (ok), `python3 tool/check_links.py` (51 pages, 0 errors, 0 warnings).
+
+What's left and next: verify the deploy.
+
 ## 2026-12-14: weirdnet-net 0.8.4 deploy verified
 
 What changed: nothing in the site. The Pages run for [`e0846c0`](https://github.com/WeirdBrains/weirdnet-site/commit/e0846c0) succeeded, and the live [weirdnet-net page](https://net.weirdbrains.com/crates/net) shows 0.8.4 and the providing-many-keys section.

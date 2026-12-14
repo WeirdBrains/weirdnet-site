@@ -118,6 +118,13 @@ public content goes in the DHT as provider records.</li>
 republishes each one every 12 hours, 10 per second with 16 under way by default, so thousands of roots don't go out at once.
 <code>ProvideLimits</code> (through <code>set_provide_limits</code>) sets the pace and how many keys (65,536) and records
 (4,096) it keeps for other peers; <code>provide_status</code> shows how far it has got.</li>
+<li><b>DHT mode, relay addresses and placed chunks</b> (0.8.5): <code>Node::set_dht_mode(DhtMode::Server)</code> makes a node
+answer DHT queries without a confirmed public address (a LAN or private DHT); <code>Auto</code> is the default. A relay
+server with no configured external address takes an address that two or more peers report seeing it at, over direct
+connections and on a port it listens on, so its reservations work; <code>Status::relay_advertising()</code> and
+<code>Event::RelayNotAdvertising</code> say whether it has one. A <code>ChunkStore</code> may implement <code>get_at</code>,
+<code>put_at</code> and <code>have_map</code> to keep chunks at their place in a file: fetches skip what the have-map lists and
+store each chunk at every place it occurs. Chunking is faster, with the same boundaries.</li>
 <li><b>Membership</b>: owner-signed <code>Membership</code>s with a role, <code>MemberRevocation</code>s, presenting one on a
 stream (<code>check_presented</code> ties it to the node speaking), and signed <code>JoinRequest</code>s on
 <code>/weirdnet/join/1</code> with rate limits and a host queue.</li>

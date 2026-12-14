@@ -64,7 +64,7 @@ class Crate {
 const crates = <Crate>[
   Crate(
     slug: 'net',
-    version: '0.8.4',
+    version: '0.8.5',
     group: 'Network',
     tagline: 'The libp2p node, streams, app calls, key exchanges, invitations, sealed messaging, identities and certificates.',
     about: [
@@ -81,12 +81,13 @@ const crates = <Crate>[
       '<code>invite</code>: invitation automation: connect, offers answered on the spot or kept for the owner, poll and settle, crossing offers settled on one exchange, trust on first use and impostor warnings.',
       '<code>identity</code>, <code>user</code>, <code>sync</code>, <code>shard</code>, <code>addr</code>: node identities, user certificates, revocations, cards and link grants, the linked-node sync key, dark-shard blobs and address helpers.',
       '<code>provide</code> (0.8.4): <code>Node::provide_many</code>, <code>set_provide_limits</code> and <code>provide_status</code> with <code>ProvideLimits</code> and <code>ProvideStatus</code>. A node provides any number of DHT keys (content roots), keeps separate limits for keys and records it holds for others, and announces new keys and republishes old ones a few at a time.',
+      '<code>Node::set_dht_mode</code> with <code>DhtMode</code>, <code>Status::relay_advertising</code> and <code>Event::RelayNotAdvertising</code>, <code>ChunkStore::get_at</code>, <code>put_at</code> and <code>have_map</code> (0.8.5): a node can serve the DHT without a public address, a relay server with no configured external address takes one that two or more peers see it at, and chunk stores can keep chunks at their place in a file.',
       '<code>android_context_init!</code> and <code>android::init_context</code> (0.8.1, Android builds): export the JNI method an app calls once at startup so <code>ndk-context</code> is set before a node resolves DNS.',
     ],
     dependsOn: ['keys'],
     usedBy: ['Morph', 'Muninn', 'weirdnet-relay', 'weirdnet-sync', 'weirdnet-device-link'],
     origin: 'Muninn',
-    notes: 'Not audited. Tested over libp2p’s in-memory transport with real Noise, Yamux and request-response. See <code>SECURITY.md</code> in the repository for what the crate enforces and what it leaves to the application. Version 0.8.4 is on <a href="https://crates.io/crates/weirdnet-net/0.8.4">crates.io</a> (<a href="https://docs.rs/weirdnet-net/0.8.4">docs.rs</a>). 0.8.4 is additive: a node is no longer limited to 1,024 provided DHT keys, and it announces them at a set pace instead of all at once. 0.8.3 is a fix with no API change: an accepted stream that both sides have ended stops counting against <code>Limits::max_streams</code> right away, instead of until its driver finishes lingering. 0.8.1 is additive: the Android <code>ndk-context</code> init that Morph and Bragi each carried a copy of.',
+    notes: 'Not audited. Tested over libp2p’s in-memory transport with real Noise, Yamux and request-response. See <code>SECURITY.md</code> in the repository for what the crate enforces and what it leaves to the application. Version 0.8.5 is on <a href="https://crates.io/crates/weirdnet-net/0.8.5">crates.io</a> (<a href="https://docs.rs/weirdnet-net/0.8.5">docs.rs</a>). 0.8.5 is additive: DHT server mode on request, relay servers that learn their external address from what peers see, chunk stores that keep chunks by place, the <code>Protocol</code> re-export, and chunking about 2.5 times faster with the same boundaries (roots are unchanged). 0.8.4 is additive: a node is no longer limited to 1,024 provided DHT keys, and it announces them at a set pace instead of all at once. 0.8.3 is a fix with no API change: an accepted stream that both sides have ended stops counting against <code>Limits::max_streams</code> right away, instead of until its driver finishes lingering. 0.8.1 is additive: the Android <code>ndk-context</code> init that Morph and Bragi each carried a copy of.',
   ),
   Crate(
     slug: 'service',
