@@ -2,6 +2,20 @@
 
 Running log for [weirdnet-site](https://github.com/WeirdBrains/weirdnet-site) ([net.weirdbrains.com](https://net.weirdbrains.com)), newest first. Shared rules: the collective `AGENTS.md` and this repo's [AGENTS.md](AGENTS.md).
 
+## 2026-12-14: weirdnet-exchange 0.3.0 page
+
+- What changed: the exchange page lists 0.3.0 (weirdnet-service 0.2 and weirdnet-vault 0.2). Commit: the one that adds this entry.
+- Checks run: dart pub get, dart analyze (clean), tool/check_crates.py --strict, jaspr build, tool/check_links.py (51 pages, 0 errors, 0 warnings).
+- Not tested: the live page after this push (checked after deploy).
+- What's left and next: verify the deploy.
+
+## 2026-12-14: dependents' 0.9 pages deploy verified
+
+- What changed: nothing in the site; [4a00798](https://github.com/WeirdBrains/weirdnet-site/commit/4a00798) deployed (Pages run 49380731012, build and deploy passed) and the live crate pages show the new versions: sync 0.9.0, device-link 0.5.0, relay 0.8.0, backends 0.5.0, vault 0.2.0, songnotes 0.12.0, agent 0.6.0, model 0.6.0 and storage 0.2.0 were checked.
+- Checks run: fetched the live pages on https://net.weirdbrains.com/crates/ after the deploy.
+- Not tested: every page in a browser.
+- What's left and next: the exchange 0.3.0 page.
+
 ## 2026-12-14: crate pages for the weirdnet-net 0.9 releases
 
 - What changed: versions on the crate pages for the releases that move to weirdnet-net 0.9: sync 0.9.0, device-link 0.5.0, streaming 0.2.0, service 0.2.0, agent 0.6.0, contacts 0.2.0, presence 0.2.0, accounts 0.3.0, model 0.6.0, storage 0.2.0, collab 0.4.0, relay 0.8.0, songnotes 0.12.0, vault 0.2.0 and backends 0.5.0, each with a note on what moved; the service and relay lines and the service guide name weirdnet-net 0.9 and weirdnet-sync 0.9. Commit: the one that adds this entry.
